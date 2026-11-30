@@ -167,10 +167,12 @@ export const homeStyles = StyleSheet.create({
     tourTitle: {
         fontSize: 18,
         fontWeight: 'bold',
+        textAlign: 'center',
     },
     tourAwards: {
         fontSize: 14,
         marginTop: 4,
+        textAlign: 'center',
     },
     teamTitleCenter: {
         textAlign: 'center',
@@ -249,11 +251,13 @@ export const homeStyles = StyleSheet.create({
         color: '#FFFFFF',
         fontSize: 20,
         fontWeight: 'bold',
+        textAlign: 'center',
     },
     eventHeroType: {
         color: '#FFFFFFE6',
         fontSize: 14,
         marginTop: 4,
+        textAlign: 'center',
     },
     podium: {
         flexDirection: 'row',
