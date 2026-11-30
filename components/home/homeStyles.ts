@@ -145,25 +145,25 @@ export const homeStyles = StyleSheet.create({
     tourEntry: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'center',
-        gap: 16,
+        gap: 12,
         paddingVertical: 12,
+        paddingHorizontal: 8,
     },
     tourMedal: {
-        width: 48,
+        width: 40,
         fontSize: 36,
         lineHeight: 44,
-        textAlign: 'center',
+        textAlign: 'right',
     },
     tourPlace: {
-        width: 48,
+        width: 40,
         fontSize: 24,
         fontWeight: 'bold',
         lineHeight: 44,
-        textAlign: 'center',
+        textAlign: 'right',
     },
     tourInfo: {
-        flexShrink: 1,
+        flex: 1,
     },
     tourTitle: {
         fontSize: 18,
