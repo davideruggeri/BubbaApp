@@ -260,7 +260,9 @@ export function useLeagueData(initialLeagueType: LeagueType = 'winter') {
         showConfirmation(
             "Elimina Bonus",
             "Sei sicuro?",
-            () => deleteLeagueBonus(id, leagueType),
+            () => deleteLeagueBonus(id, leagueType).catch(() =>
+                showAlert("Errore", "Impossibile eliminare il bonus.")
+            ),
             "Elimina"
         );
     }, [leagueType]);

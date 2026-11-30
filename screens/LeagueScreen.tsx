@@ -24,7 +24,7 @@ import {
 
 export default function LeagueScreen() {
     const navigation = useNavigation<any>();
-    const { isBubbaOnly } = useAuth();
+    const { isBubbaOnly, canEditWinterBonuses } = useAuth();
     const { theme } = useTheme();
 
     const [activeTab, setActiveTab] = useState<Tab>('standings');
@@ -72,6 +72,9 @@ export default function LeagueScreen() {
         handleResetLeagueOnly,
         getMemberHistory
     } = useLeagueData('winter');
+
+    // Pupazzo di Neve gestisce solo i bonus/malus della Winter League
+    const canEditBonuses = canEditWinterBonuses && leagueType === 'winter';
 
     // Synchronize dates input with current leagueDates
     const [datesInput, setDatesInput] = useState({ startDate: '', endDate: '' });
@@ -200,6 +203,7 @@ export default function LeagueScreen() {
                         dailyAttendees={dailyAttendees}
                         rosterMembers={rosterMembers}
                         isBubbaOnly={isBubbaOnly}
+                        canEditBonuses={canEditBonuses}
                         formatDateForDisplay={formatDateForDisplay}
                         onChangeDate={changeDate}
                         onOpenDatePicker={() => {
@@ -220,7 +224,7 @@ export default function LeagueScreen() {
                 {activeTab === 'bonusList' && (
                     <LeagueBonusListTab
                         bonusDefinitions={bonusDefinitions}
-                        isBubbaOnly={isBubbaOnly}
+                        canEditBonuses={canEditBonuses}
                         onOpenAddExtraBonus={handleOpenAddExtraBonus}
                     />
                 )}

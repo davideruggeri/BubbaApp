@@ -27,6 +27,7 @@ import {
 } from '../services/firestore';
 import { calculateMemberBadges, UserBadgeProgress } from '../services/firestore/badges';
 import BadgesSection from '../components/BadgesSection';
+import PupazzoDiNeveTag from '../components/PupazzoDiNeveTag';
 
 export default function AccountScreen() {
     const navigation = useNavigation();
@@ -44,6 +45,7 @@ export default function AccountScreen() {
     const getRoleDisplayName = (role: GlobalRole, isAdmin: boolean) => {
         if (isAdmin) return 'Observer';
         if (role === 'staff') return 'Game Advisor';
+        if (role === 'pupazzo_di_neve') return '❄️ Pupazzo di Neve';
         return 'Bubba';
     };
 
@@ -324,6 +326,7 @@ export default function AccountScreen() {
                                     <Text style={[styles.userName, { color: theme.colors.text }]}>
                                         {item.firstName} {item.lastName} ({item.nickname || "No Nick"})
                                     </Text>
+                                    {item.role === 'pupazzo_di_neve' && <PupazzoDiNeveTag size="small" />}
                                     {item.memberId && (
                                         <Text style={{ fontSize: 12, color: theme.colors.primary }}>
                                             🔗 {allMembers.find(m => m.id === item.memberId)?.firstName} {allMembers.find(m => m.id === item.memberId)?.lastName}
@@ -391,9 +394,13 @@ export default function AccountScreen() {
                         <Text style={[styles.nicknameText, { color: theme.colors.primary }]}>"{userProfile?.nickname}"</Text>
                     ) : null}
 
-                    <View style={[styles.roleBadge, { backgroundColor: theme.colors.primary }]}>
-                        <Text style={[styles.roleText, { color: '#fff' }]}>{myRole}</Text>
-                    </View>
+                    {userProfile?.role === 'pupazzo_di_neve' ? (
+                        <PupazzoDiNeveTag />
+                    ) : (
+                        <View style={[styles.roleBadge, { backgroundColor: theme.colors.primary }]}>
+                            <Text style={[styles.roleText, { color: '#fff' }]}>{myRole}</Text>
+                        </View>
+                    )}
 
                     <View style={styles.actionButtonsContainer}>
                         <TouchableOpacity
@@ -513,6 +520,12 @@ export default function AccountScreen() {
                         <Text style={[styles.modalTitle, { color: theme.colors.text }]}>Gestione Utente</Text>
                         <Text style={[styles.modalSubtitle, { color: theme.colors.textSecondary }]}>{selectedUser?.email}</Text>
 
+                        <ScrollView
+                            style={{ width: '100%', flexGrow: 0, flexShrink: 1 }}
+                            contentContainerStyle={{ alignItems: 'center' }}
+                            showsVerticalScrollIndicator={false}
+                            keyboardShouldPersistTaps="handled"
+                        >
                         <Text style={{ alignSelf: 'flex-start', color: theme.colors.textSecondary, marginBottom: 5, fontWeight: 'bold' }}>Collega Profilo Giocatore:</Text>
                         <View style={{ width: '100%', marginBottom: 15, height: 60 }}>
                             <SearchablePicker
@@ -545,6 +558,13 @@ export default function AccountScreen() {
                                 </TouchableOpacity>
 
                                 <TouchableOpacity
+                                    style={[styles.roleOption, { backgroundColor: theme.colors.inputBackground }, selectedUser?.role === 'pupazzo_di_neve' && { backgroundColor: theme.colors.inputBackground, borderColor: theme.colors.primary, borderWidth: 1 }]}
+                                    onPress={() => handleSaveUserChanges('pupazzo_di_neve')}
+                                >
+                                    <Text style={[styles.roleOptionText, { color: theme.colors.text }]}>❄️ Pupazzo di Neve</Text>
+                                </TouchableOpacity>
+
+                                <TouchableOpacity
                                     style={[styles.roleOption, { backgroundColor: theme.colors.inputBackground }, selectedUser?.role === 'amministratore' && { backgroundColor: theme.colors.inputBackground, borderColor: theme.colors.primary, borderWidth: 1 }]}
                                     onPress={() => handleSaveUserChanges('amministratore')}
                                 >
@@ -552,6 +572,7 @@ export default function AccountScreen() {
                                 </TouchableOpacity>
                             </>
                         )}
+                        </ScrollView>
 
                         <TouchableOpacity
                             style={[styles.saveButton, { backgroundColor: theme.colors.primary, marginTop: 10 }]}

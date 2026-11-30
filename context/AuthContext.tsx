@@ -7,7 +7,7 @@ import {
 } from "firebase/firestore";
 import { auth, db } from "../firebaseConfig";
 
-export type GlobalRole = "amministratore" | "staff" | "Bubba" | null; // 'amministratore' (Observer) | 'staff' (Game Advisor) | 'Bubba' (User) | null (Legacy Bubba)
+export type GlobalRole = "amministratore" | "staff" | "Bubba" | "pupazzo_di_neve" | null; // 'amministratore' (Observer) | 'staff' (Game Advisor) | 'Bubba' (User) | 'pupazzo_di_neve' (User + bonus Winter League) | null (Legacy Bubba)
 
 export type UserProfile = {
     uid: string;
@@ -27,7 +27,9 @@ type AuthContextType = {
     loading: boolean;
     isGlobalAdmin: boolean; // isObserver (Amministratore)
     isStaff: boolean; // Game Advisor (Staff)
-    isBubbaOnly: boolean; // true solo se ruolo === 'Bubba' (utente base)
+    isBubbaOnly: boolean; // true se ruolo === 'Bubba' o 'pupazzo_di_neve' (sola lettura)
+    isPupazzoDiNeve: boolean; // utente base che può gestire solo i bonus della Winter League
+    canEditWinterBonuses: boolean; // staff/admin oppure Pupazzo di Neve
     refreshUserProfile: () => Promise<void>;
     hasNewComunicazioni: boolean;
     setHasNewComunicazioni: React.Dispatch<React.SetStateAction<boolean>>;
@@ -40,6 +42,8 @@ const AuthContext = createContext<AuthContextType>({
     isGlobalAdmin: false,
     isStaff: false,
     isBubbaOnly: false,
+    isPupazzoDiNeve: false,
+    canEditWinterBonuses: false,
     refreshUserProfile: async () => { },
     hasNewComunicazioni: false,
     setHasNewComunicazioni: () => { },
@@ -52,8 +56,17 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [isGlobalAdmin, setIsGlobalAdmin] = useState(false);
     const [isStaff, setIsStaff] = useState(false);
     const [isBubbaOnly, setIsBubbaOnly] = useState(false);
+    const [isPupazzoDiNeve, setIsPupazzoDiNeve] = useState(false);
     const [hasNewComunicazioni, setHasNewComunicazioni] = useState(false);
 
+    const applyRoleFlags = (role: GlobalRole) => {
+        const isAdmin = role === 'amministratore';
+        const isPupazzo = role === 'pupazzo_di_neve';
+        setIsGlobalAdmin(isAdmin);
+        setIsStaff(isAdmin || role === 'staff'); // Admin is also Staff
+        setIsPupazzoDiNeve(isPupazzo);
+        setIsBubbaOnly(role === 'Bubba' || isPupazzo);
+    };
 
     const refreshUserProfile = async (): Promise<void> => {
         if (!firebaseUser) {
@@ -89,19 +102,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 setUserProfile(profile);
                 console.log("RefreshProfile: Profilo aggiornato manually dal server.");
 
-                if (profile.role === 'amministratore') {
-                    setIsGlobalAdmin(true);
-                    setIsStaff(true); // Admin is also Staff
-                    setIsBubbaOnly(false);
-                } else if (profile.role === 'staff') {
-                    setIsGlobalAdmin(false);
-                    setIsStaff(true);
-                    setIsBubbaOnly(false);
-                } else {
-                    setIsGlobalAdmin(false);
-                    setIsStaff(false);
-                    setIsBubbaOnly(profile.role === 'Bubba');
-                }
+                applyRoleFlags(profile.role);
             } else {
                 console.warn("RefreshProfile: Utente non trovato in DB durante refresh.");
                 await signOut(auth);
@@ -143,20 +144,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                                 memberId: data.memberId || undefined,
                             };
                             setUserProfile(profile);
-
-                            if (profile.role === 'amministratore') {
-                                setIsGlobalAdmin(true);
-                                setIsStaff(true); // Admin is also Staff
-                                setIsBubbaOnly(false);
-                            } else if (profile.role === 'staff') {
-                                setIsGlobalAdmin(false);
-                                setIsStaff(true);
-                                setIsBubbaOnly(false);
-                            } else {
-                                setIsGlobalAdmin(false);
-                                setIsStaff(false);
-                                setIsBubbaOnly(profile.role === 'Bubba');
-                            }
+                            applyRoleFlags(profile.role);
                             setLoading(false);
                         } else {
                             console.log("Nuovo utente (rilevato da onSnapshot). Creazione profilo...");
@@ -177,16 +165,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                         }
                     }, (error) => {
                         console.error("Errore onSnapshot profilo utente:", error);
-                        setFirebaseUser(null); setUserProfile(null); setIsGlobalAdmin(false); setIsStaff(false);
+                        setFirebaseUser(null); setUserProfile(null); applyRoleFlags(null);
                         setLoading(false);
                     });
                 } else {
-                    setFirebaseUser(null); setUserProfile(null); setIsGlobalAdmin(false); setIsStaff(false); setIsBubbaOnly(false);
+                    setFirebaseUser(null); setUserProfile(null); applyRoleFlags(null);
                     setLoading(false);
                 }
             } catch (error) {
                 console.error("Errore in onAuthStateChanged:", error);
-                setFirebaseUser(null); setUserProfile(null); setIsGlobalAdmin(false); setIsStaff(false); setIsBubbaOnly(false);
+                setFirebaseUser(null); setUserProfile(null); applyRoleFlags(null);
                 setLoading(false);
             }
         });
@@ -205,6 +193,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         isGlobalAdmin,
         isStaff,
         isBubbaOnly,
+        isPupazzoDiNeve,
+        canEditWinterBonuses: isStaff || isPupazzoDiNeve,
         refreshUserProfile,
         hasNewComunicazioni,
         setHasNewComunicazioni,
@@ -233,6 +223,7 @@ export const hasRole = (
         'amministratore': 3,
         'staff': 2,
         'Bubba': 1,
+        'pupazzo_di_neve': 1, // Stessi permessi di Bubba + bonus Winter League (capacità esplicita, non un livello)
         'null': 1 // Treat null as Bubba
     };
 

@@ -6,20 +6,20 @@ import { useTheme } from '../../context/ThemeContext';
 
 interface LeagueBonusListTabProps {
     bonusDefinitions: BonusDefinition[];
-    isBubbaOnly: boolean;
+    canEditBonuses: boolean;
     onOpenAddExtraBonus: () => void;
 }
 
 export const LeagueBonusListTab: React.FC<LeagueBonusListTabProps> = ({
     bonusDefinitions,
-    isBubbaOnly,
+    canEditBonuses,
     onOpenAddExtraBonus
 }) => {
     const { theme } = useTheme();
 
     return (
         <ScrollView style={styles.rulesContainer} contentContainerStyle={{ paddingBottom: 40 }}>
-            {!isBubbaOnly && (
+            {canEditBonuses && (
                 <TouchableOpacity
                     style={[
                         styles.actionButton,

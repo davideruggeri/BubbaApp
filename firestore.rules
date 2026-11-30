@@ -11,25 +11,49 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/users/$(request.auth.uid));
     }
 
+    // Admin e staff usano il ruolo effettivo (ruolo_globale prima di role), come l'app:
+    // un vecchio campo role non deve mantenere permessi che ruolo_globale ha tolto
     function isAdmin() {
       return isAuthenticated() &&
-        exists(/databases/$(database)/documents/users/$(request.auth.uid)) && (
-          getUserDoc().data.get('role', '') == 'amministratore' ||
-          getUserDoc().data.get('ruolo_globale', '') == 'amministratore'
-        );
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        effectiveRole() == 'amministratore';
     }
 
     function isStaff() {
       return isAuthenticated() &&
         exists(/databases/$(database)/documents/users/$(request.auth.uid)) && (
           isAdmin() ||
-          getUserDoc().data.get('role', '') == 'staff' ||
-          getUserDoc().data.get('ruolo_globale', '') == 'staff'
+          effectiveRole() == 'staff'
         );
     }
 
     function isOwner(uid) {
       return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Ruolo effettivo con la stessa precedenza dell'app: ruolo_globale, altrimenti role
+    function effectiveRole() {
+      let user = getUserDoc().data;
+      return user.keys().hasAny(['ruolo_globale'])
+        ? user.get('ruolo_globale', null)
+        : user.get('role', null);
+    }
+
+    // Utente base che può gestire solo i bonus/malus della Winter League
+    function isPupazzoDiNeve() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        effectiveRole() == 'pupazzo_di_neve';
+    }
+
+    function isValidWinterBonus(data) {
+      return data.keys().hasOnly(['memberId', 'points', 'reason', 'date', 'leagueType'])
+        && data.keys().hasAll(['memberId', 'points', 'reason', 'date', 'leagueType'])
+        && data.memberId is string && data.memberId.size() > 0
+        && data.points is int
+        && data.reason is string && data.reason.size() > 0 && data.reason != 'Presenza'
+        && data.date is string && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.leagueType == 'winter';
     }
 
     // Stagione corrente - solo admin può cambiare
@@ -129,6 +153,12 @@ service cloud.firestore {
     match /league/{docId}/{subCollection}/{subDocId} {
       allow read: if isAuthenticated();
       allow write: if isStaff();
+    }
+    // Pupazzo di Neve: solo creare/eliminare bonus e malus della Winter League
+    // (mai le presenze, mai update). Le regole si sommano a quelle dello staff sopra.
+    match /league/winter/bonuses/{bonusId} {
+      allow create: if isPupazzoDiNeve() && isValidWinterBonus(request.resource.data);
+      allow delete: if isPupazzoDiNeve() && resource.data.get('reason', '') != 'Presenza';
     }
     match /league_history/{docId} {
       allow read: if isAuthenticated();

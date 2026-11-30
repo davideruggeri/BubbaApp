@@ -13,6 +13,7 @@ interface LeagueBonusTabProps {
     dailyAttendees: string[];
     rosterMembers: RosterMember[];
     isBubbaOnly: boolean;
+    canEditBonuses: boolean;
     formatDateForDisplay: (date?: string | null) => string;
     onChangeDate: (direction: number) => void;
     onOpenDatePicker: () => void;
@@ -30,6 +31,7 @@ export const LeagueBonusTab: React.FC<LeagueBonusTabProps> = ({
     dailyAttendees,
     rosterMembers,
     isBubbaOnly,
+    canEditBonuses,
     formatDateForDisplay,
     onChangeDate,
     onOpenDatePicker,
@@ -49,20 +51,28 @@ export const LeagueBonusTab: React.FC<LeagueBonusTabProps> = ({
 
         return (
             <View style={styles.bonusTags}>
-                {memberBonuses.map(bonus => (
-                    <TouchableOpacity
-                        key={bonus.id}
-                        style={[
-                            styles.bonusTag,
-                            bonus.points >= 0 ? styles.bonusTagPositive : styles.malusTag,
-                        ]}
-                        onPress={() => !isBubbaOnly && onDeleteBonus(bonus.id)}
-                    >
-                        <Text style={styles.bonusTagText}>
-                            {bonus.points > 0 ? '+' : ''}{bonus.points} {bonus.reason}
-                        </Text>
-                    </TouchableOpacity>
-                ))}
+                {memberBonuses.map(bonus => {
+                    // Le presenze si gestiscono solo dallo staff; bonus e malus anche da Pupazzo di Neve
+                    const canDelete = bonus.reason === 'Presenza' ? !isBubbaOnly : canEditBonuses;
+                    return (
+                        <TouchableOpacity
+                            key={bonus.id}
+                            style={[
+                                styles.bonusTag,
+                                bonus.points >= 0 ? styles.bonusTagPositive : styles.malusTag,
+                            ]}
+                            disabled={!canDelete}
+                            activeOpacity={canDelete ? 0.7 : 1}
+                            onPress={() => onDeleteBonus(bonus.id)}
+                            accessibilityRole={canDelete ? 'button' : undefined}
+                            accessibilityLabel={canDelete ? `Elimina ${bonus.reason}` : bonus.reason}
+                        >
+                            <Text style={styles.bonusTagText}>
+                                {bonus.points > 0 ? '+' : ''}{bonus.points} {bonus.reason}
+                            </Text>
+                        </TouchableOpacity>
+                    );
+                })}
             </View>
         );
     };
@@ -87,7 +97,7 @@ export const LeagueBonusTab: React.FC<LeagueBonusTabProps> = ({
                     >
                         <Text style={[styles.actionButtonText, hasPresence && styles.actionButtonTextActive]}>P</Text>
                     </TouchableOpacity>
-                    {!isBubbaOnly && !isRestrictedEvent && (
+                    {canEditBonuses && !isRestrictedEvent && (
                         <TouchableOpacity
                             style={[styles.actionButton, { backgroundColor: theme.colors.primary }]}
                             onPress={() => onOpenAddBonusModal(item.id)}
@@ -110,12 +120,12 @@ export const LeagueBonusTab: React.FC<LeagueBonusTabProps> = ({
             <TouchableOpacity
                 style={[styles.attendeeRow, { backgroundColor: theme.colors.card }]}
                 onPress={() => {
-                    if (!isBubbaOnly) {
+                    if (canEditBonuses) {
                         onOpenAddBonusModal(memberId);
                     }
                 }}
-                disabled={isRestrictedEvent || isBubbaOnly}
-                activeOpacity={isBubbaOnly ? 1 : 0.7}
+                disabled={isRestrictedEvent || !canEditBonuses}
+                activeOpacity={canEditBonuses ? 0.7 : 1}
             >
                 <View style={styles.attendeeInfo}>
                     <Text style={[styles.attendeeName, { color: theme.colors.text }]}>
@@ -123,7 +133,7 @@ export const LeagueBonusTab: React.FC<LeagueBonusTabProps> = ({
                     </Text>
                     {renderBonusTags(memberBonuses)}
                 </View>
-                {!isBubbaOnly && !isRestrictedEvent && (
+                {canEditBonuses && !isRestrictedEvent && (
                     <View style={[styles.actionButton, { backgroundColor: theme.colors.primary, width: 32, height: 32, borderRadius: 16 }]}>
                         <Image source={require('../../assets/plus.png')} style={{ width: 16, height: 16, tintColor: '#fff' }} />
                     </View>
