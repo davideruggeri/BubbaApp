@@ -1,7 +1,8 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Member, RankedItem } from '../../services/firestore';
 import { homeStyles as styles } from './homeStyles';
+import { medalFor } from './medals';
 
 interface HomeTopAttendanceCardProps {
     topMembers: RankedItem<Member>[];
@@ -11,6 +12,9 @@ interface HomeTopAttendanceCardProps {
     onFindEgg: () => void;
 }
 
+// Altezza del gradino per posizione: il primo e' il piu' alto
+const BASE_HEIGHT = [64, 44, 28];
+
 export const HomeTopAttendanceCard: React.FC<HomeTopAttendanceCardProps> = ({
     topMembers,
     stagioneCorrente,
@@ -18,50 +22,47 @@ export const HomeTopAttendanceCard: React.FC<HomeTopAttendanceCardProps> = ({
     onPress,
     onFindEgg,
 }) => {
-    const renderMember = ({ item }: { item: RankedItem<Member> }) => (
-        <View style={[styles.memberCard, { backgroundColor: theme.colors.card }]}>
-            <Text style={[styles.rank, { color: theme.colors.primary }]}>
-                {item.badge ? `${item.badge}\n#${item.rank}` : `#${item.rank}`}
-            </Text>
-            <View style={styles.memberInfo}>
-                <Text style={[styles.memberName, { color: theme.colors.text }]}>
-                    {item.nickname ? item.nickname : `${item.firstName} ${item.lastName}`}
-                    {item.jerseyNumber ? (
-                        <Text style={{ color: theme.colors.textSecondary, fontSize: 16 }}>
-                            {' '}
-                            #{item.jerseyNumber}
-                        </Text>
-                    ) : (
-                        ''
-                    )}
-                </Text>
-                <Text style={[styles.attendanceCount, { color: theme.colors.textSecondary }]}>
-                    {item.attendanceCount} presenze
-                </Text>
-            </View>
-        </View>
-    );
+    const top = topMembers.slice(0, 3);
+    // Ordine del podio: secondo, primo, terzo
+    const order = [1, 0, 2].filter(i => i < top.length);
 
     return (
         <TouchableOpacity
-            style={[styles.sectionContainer, { backgroundColor: theme.colors.sectionBackground }]}
+            style={[styles.teamCard, { backgroundColor: theme.colors.card, borderColor: theme.colors.border }]}
             onPress={onPress}
             activeOpacity={0.7}
         >
-            <TouchableOpacity activeOpacity={1} onPress={onFindEgg}>
-                <Text style={[styles.sectionTitle, { color: theme.colors.primary }]}>
-                    🏆 Top 3 Presenze 🏆{'\n'}
-                    <Text style={[styles.seasonTitleSmall, { color: theme.colors.textSecondary }]}>
-                        ({stagioneCorrente})
-                    </Text>
-                </Text>
-            </TouchableOpacity>
-            <FlatList
-                data={topMembers}
-                renderItem={renderMember}
-                keyExtractor={item => item.id}
-                scrollEnabled={false}
-            />
+            <View style={styles.teamHeader}>
+                <TouchableOpacity activeOpacity={1} onPress={onFindEgg}>
+                    <Text style={[styles.teamTitle, { color: theme.colors.brandText }]}>🏆 Top 3 presenze</Text>
+                </TouchableOpacity>
+                <Text style={[styles.teamMeta, { color: theme.colors.textSecondary }]}>{stagioneCorrente}</Text>
+            </View>
+            <View style={styles.podium}>
+                {order.map(i => {
+                    const item = top[i];
+                    return (
+                        <View key={item.id} style={styles.podiumCol}>
+                            <Text style={styles.podiumMedal}>{medalFor(i + 1)}</Text>
+                            <Text style={[styles.podiumName, { color: theme.colors.text }]} numberOfLines={1}>
+                                {item.nickname ? item.nickname : item.firstName}
+                            </Text>
+                            <Text style={[styles.podiumCount, { color: theme.colors.textSecondary }]}>
+                                {item.attendanceCount} presenze
+                            </Text>
+                            <View
+                                style={[
+                                    styles.podiumBase,
+                                    {
+                                        height: BASE_HEIGHT[i],
+                                        backgroundColor: i === 0 ? theme.colors.brandSurface : theme.colors.border,
+                                    },
+                                ]}
+                            />
+                        </View>
+                    );
+                })}
+            </View>
         </TouchableOpacity>
     );
 };

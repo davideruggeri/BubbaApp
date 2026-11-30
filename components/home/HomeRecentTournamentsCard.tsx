@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { HallOfFameEntry } from '../../services/firestore';
 import { homeStyles as styles } from './homeStyles';
+import { medalFor } from './medals';
 
 interface HomeRecentTournamentsCardProps {
     recentTournaments: HallOfFameEntry[];
@@ -9,14 +10,6 @@ interface HomeRecentTournamentsCardProps {
     onPress: () => void;
     onFindEgg: () => void;
 }
-
-const getPlacementColor = (placement: string) => {
-    const p = placement.trim();
-    if (p === '1') return '#FFD700';
-    if (p === '2') return '#C0C0C0';
-    if (p === '3') return '#CD7F32';
-    return '#333';
-};
 
 export const HomeRecentTournamentsCard: React.FC<HomeRecentTournamentsCardProps> = ({
     recentTournaments,
@@ -26,28 +19,41 @@ export const HomeRecentTournamentsCard: React.FC<HomeRecentTournamentsCardProps>
 }) => {
     return (
         <TouchableOpacity
-            style={[styles.sectionContainer, { backgroundColor: theme.colors.sectionBackground }]}
+            style={[styles.teamCard, { backgroundColor: theme.colors.card, borderColor: theme.colors.border }]}
             onPress={onPress}
             activeOpacity={0.7}
         >
-            <TouchableOpacity activeOpacity={1} onPress={onFindEgg}>
-                <Text style={[styles.sectionTitle, { color: theme.colors.primary }]}>
-                    🏅 Ultimi Tornei 🏅
-                </Text>
-            </TouchableOpacity>
-            {recentTournaments.map(t => (
-                <View key={t.id} style={[styles.tournamentCard, { backgroundColor: theme.colors.card }]}>
-                    <Text style={[styles.tournamentTitle, { color: theme.colors.text }]}>{t.title}</Text>
-                    <Text style={[styles.tournamentPlacement, { color: getPlacementColor(t.placement) }]}>
-                        {t.placement}
-                    </Text>
-                    {t.awards && t.awards.length > 0 && (
-                        <Text style={[styles.tournamentAwards, { color: theme.colors.textSecondary }]}>
-                            {t.awards.join(', ')}
-                        </Text>
-                    )}
-                </View>
-            ))}
+            <View style={styles.teamHeader}>
+                <TouchableOpacity activeOpacity={1} onPress={onFindEgg}>
+                    <Text style={[styles.teamTitle, { color: theme.colors.brandText }]}>🏅 Ultimi tornei</Text>
+                </TouchableOpacity>
+            </View>
+            {recentTournaments.map((t, index) => {
+                const place = parseInt(t.placement.trim(), 10);
+                const medal = Number.isNaN(place) ? null : medalFor(place);
+                return (
+                    <View
+                        key={t.id}
+                        style={[styles.teamRow, index > 0 && styles.teamRowDivider, { borderTopColor: theme.colors.border }]}
+                    >
+                        {medal ? (
+                            <Text style={styles.teamRank}>{medal}</Text>
+                        ) : (
+                            <Text style={[styles.teamRankNumber, { color: theme.colors.textSecondary }]}>
+                                {t.placement}
+                            </Text>
+                        )}
+                        <View style={{ flex: 1 }}>
+                            <Text style={[styles.teamName, { color: theme.colors.text }]}>{t.title}</Text>
+                            {t.awards && t.awards.length > 0 && (
+                                <Text style={[styles.teamSub, { color: theme.colors.textSecondary }]}>
+                                    {t.awards.join(', ')}
+                                </Text>
+                            )}
+                        </View>
+                    </View>
+                );
+            })}
         </TouchableOpacity>
     );
 };

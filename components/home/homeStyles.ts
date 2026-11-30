@@ -114,6 +114,126 @@ export const homeStyles = StyleSheet.create({
         fontWeight: 'bold',
         fontSize: 13,
     },
+    // Stile squadra: schede tonde con bordo marcato, blocco evento pieno, podio
+    teamCard: {
+        width: '100%',
+        borderRadius: 20,
+        borderWidth: 1.5,
+        padding: 16,
+        marginBottom: 16,
+    },
+    teamTitle: {
+        fontSize: 16,
+        fontWeight: 'bold',
+    },
+    teamHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginBottom: 12,
+    },
+    teamMeta: {
+        fontSize: 14,
+    },
+    teamRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingVertical: 8,
+        gap: 12,
+    },
+    teamRowDivider: {
+        borderTopWidth: StyleSheet.hairlineWidth,
+    },
+    teamRank: {
+        width: 32,
+        fontSize: 24,
+        textAlign: 'center',
+    },
+    teamRankNumber: {
+        width: 32,
+        fontSize: 16,
+        fontWeight: 'bold',
+        textAlign: 'center',
+    },
+    teamName: {
+        flex: 1,
+        fontSize: 16,
+        fontWeight: 'bold',
+    },
+    teamSub: {
+        fontSize: 14,
+        marginTop: 4,
+    },
+    teamValue: {
+        fontSize: 14,
+        fontVariant: ['tabular-nums'],
+    },
+    eventHero: {
+        width: '100%',
+        borderRadius: 24,
+        padding: 20,
+        marginBottom: 16,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 16,
+    },
+    eventHeroDate: {
+        minWidth: 72,
+        alignItems: 'center',
+    },
+    eventHeroDay: {
+        color: '#FFFFFF',
+        fontSize: 44,
+        lineHeight: 48,
+        fontWeight: 'bold',
+        fontVariant: ['tabular-nums'],
+    },
+    eventHeroMonth: {
+        color: '#FFFFFF',
+        fontSize: 14,
+    },
+    eventHeroLabel: {
+        color: '#FFFFFFCC',
+        fontSize: 12,
+    },
+    eventHeroTitle: {
+        color: '#FFFFFF',
+        fontSize: 20,
+        fontWeight: 'bold',
+        marginTop: 4,
+    },
+    eventHeroType: {
+        color: '#FFFFFFE6',
+        fontSize: 14,
+        marginTop: 4,
+    },
+    podium: {
+        flexDirection: 'row',
+        alignItems: 'flex-end',
+        gap: 8,
+    },
+    podiumCol: {
+        flex: 1,
+        alignItems: 'center',
+    },
+    podiumMedal: {
+        fontSize: 32,
+        marginBottom: 4,
+    },
+    podiumName: {
+        fontSize: 14,
+        fontWeight: 'bold',
+        textAlign: 'center',
+    },
+    podiumCount: {
+        fontSize: 12,
+        marginBottom: 8,
+    },
+    podiumBase: {
+        width: '100%',
+        borderTopLeftRadius: 12,
+        borderTopRightRadius: 12,
+    },
     seasonTitleSmall: {
         fontSize: 14,
         fontWeight: 'normal',

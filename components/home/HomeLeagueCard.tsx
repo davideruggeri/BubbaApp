@@ -1,7 +1,8 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Member } from '../../services/firestore';
 import { homeStyles as styles } from './homeStyles';
+import { medalFor } from './medals';
 
 interface HomeLeagueCardProps {
     title: string;
@@ -18,39 +19,38 @@ export const HomeLeagueCard: React.FC<HomeLeagueCardProps> = ({
 }) => {
     return (
         <TouchableOpacity
-            style={[styles.sectionContainer, { backgroundColor: theme.colors.sectionBackground }]}
+            style={[styles.teamCard, { backgroundColor: theme.colors.card, borderColor: theme.colors.border }]}
             onPress={onPress}
             activeOpacity={0.7}
         >
-            <Text style={[styles.sectionTitle, { color: theme.colors.primary }]}>{title}</Text>
-            <FlatList
-                data={standings}
-                renderItem={({ item, index }) => (
-                    <View style={[styles.memberCard, { backgroundColor: theme.colors.card }]}>
-                        <Text style={[styles.rank, { color: theme.colors.primary }]}>#{index + 1}</Text>
-                        <View style={styles.memberInfo}>
-                            <Text style={[styles.memberName, { color: theme.colors.text }]}>
-                                {item.member.nickname
-                                    ? item.member.nickname
-                                    : `${item.member.firstName} ${item.member.lastName}`}
-                                {item.member.jerseyNumber ? (
-                                    <Text style={{ color: theme.colors.textSecondary, fontSize: 14 }}>
-                                        {' '}
-                                        #{item.member.jerseyNumber}
-                                    </Text>
-                                ) : (
-                                    ''
-                                )}
-                            </Text>
-                            <Text style={[styles.attendanceCount, { color: theme.colors.textSecondary }]}>
-                                {item.points} punti
-                            </Text>
-                        </View>
+            <View style={styles.teamHeader}>
+                <Text style={[styles.teamTitle, { color: theme.colors.brandText }]}>{title}</Text>
+            </View>
+            {standings.map(({ member, points }, index) => {
+                const medal = medalFor(index + 1);
+                return (
+                    <View
+                        key={member.id}
+                        style={[styles.teamRow, index > 0 && styles.teamRowDivider, { borderTopColor: theme.colors.border }]}
+                    >
+                        {medal ? (
+                            <Text style={styles.teamRank}>{medal}</Text>
+                        ) : (
+                            <Text style={[styles.teamRankNumber, { color: theme.colors.textSecondary }]}>{index + 1}</Text>
+                        )}
+                        <Text style={[styles.teamName, { color: theme.colors.text }]} numberOfLines={1}>
+                            {member.nickname ? member.nickname : `${member.firstName} ${member.lastName}`}
+                            {member.jerseyNumber ? (
+                                <Text style={{ color: theme.colors.textSecondary, fontWeight: 'normal' }}>
+                                    {' '}
+                                    #{member.jerseyNumber}
+                                </Text>
+                            ) : null}
+                        </Text>
+                        <Text style={[styles.teamValue, { color: theme.colors.textSecondary }]}>{points} punti</Text>
                     </View>
-                )}
-                keyExtractor={item => item.member.id}
-                scrollEnabled={false}
-            />
+                );
+            })}
         </TouchableOpacity>
     );
 };

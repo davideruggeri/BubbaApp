@@ -10,10 +10,13 @@ interface HomeNextEventCardProps {
     onFindEgg: () => void;
 }
 
-const formatDate = (dateString?: string) => {
-    if (!dateString) return '';
-    const [year, month, day] = dateString.split('-');
-    return `${day}/${month}/${year}`;
+const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+
+// "2026-10-12" -> { day: 12, month: 'ottobre' }
+const parseDate = (dateString?: string) => {
+    if (!dateString) return null;
+    const [, month, day] = dateString.split('-');
+    return { day: parseInt(day, 10), month: MONTHS[parseInt(month, 10) - 1] ?? '' };
 };
 
 const translateType = (type: string) => {
@@ -21,21 +24,21 @@ const translateType = (type: string) => {
         case 'training':
         case 'Campo':
         case 'Palestra':
-            return 'ALLENAMENTO';
+            return 'Allenamento';
         case 'match':
-            return 'AMICHEVOLE';
+            return 'Amichevole';
         case 'championship':
-            return 'CAMPIONATO';
+            return 'Campionato';
         case 'tournament':
-            return 'TORNEO';
+            return 'Torneo';
         case 'social':
-            return 'RIUNIONE DI SQUADRA';
+            return 'Riunione di squadra';
         case 'other':
-            return 'ALTRO';
+            return 'Altro';
         case 'birthday':
-            return 'COMPLEANNO';
+            return 'Compleanno';
         default:
-            return type.toUpperCase();
+            return type.charAt(0).toUpperCase() + type.slice(1);
     }
 };
 
@@ -45,31 +48,29 @@ export const HomeNextEventCard: React.FC<HomeNextEventCardProps> = ({
     onPress,
     onFindEgg,
 }) => {
+    const start = parseDate(nextEvent.date);
+    const end = parseDate(nextEvent.endDate);
+    const type = translateType(nextEvent.type);
+    const meta = end ? `${type} · fino al ${end.day} ${end.month}` : type;
+
     return (
         <TouchableOpacity
-            style={[styles.sectionContainer, { backgroundColor: theme.colors.sectionBackground }]}
+            style={[styles.eventHero, { backgroundColor: theme.colors.brand }]}
             onPress={onPress}
-            activeOpacity={0.7}
+            activeOpacity={0.85}
         >
-            <TouchableOpacity activeOpacity={1} onPress={onFindEgg}>
-                <Text style={[styles.sectionTitle, { color: theme.colors.primary }]}>
-                    📅 Prossimo Evento 📅
-                </Text>
-            </TouchableOpacity>
-            <View
-                style={[
-                    styles.eventCard,
-                    { backgroundColor: theme.colors.card, borderLeftColor: theme.colors.primary },
-                ]}
-            >
-                <Text style={[styles.eventTitle, { color: theme.colors.text }]}>{nextEvent.title}</Text>
-                <Text style={[styles.eventDate, { color: theme.colors.textSecondary }]}>
-                    {formatDate(nextEvent.date)}
-                    {nextEvent.endDate ? ` - ${formatDate(nextEvent.endDate)}` : ''}
-                </Text>
-                <Text style={[styles.eventType, { color: theme.colors.primary }]}>
-                    {translateType(nextEvent.type)}
-                </Text>
+            {start && (
+                <View style={styles.eventHeroDate}>
+                    <Text style={styles.eventHeroDay}>{start.day}</Text>
+                    <Text style={styles.eventHeroMonth}>{start.month}</Text>
+                </View>
+            )}
+            <View style={{ flex: 1 }}>
+                <TouchableOpacity activeOpacity={1} onPress={onFindEgg}>
+                    <Text style={styles.eventHeroLabel}>📅 Prossimo evento</Text>
+                </TouchableOpacity>
+                <Text style={styles.eventHeroTitle}>{nextEvent.title}</Text>
+                <Text style={styles.eventHeroType}>{meta}</Text>
             </View>
         </TouchableOpacity>
     );
