@@ -6,6 +6,7 @@ import {
     collection, addDoc, deleteDoc, doc, setDoc, updateDoc,
     onSnapshot, query, where, getDocs, getDoc, writeBatch
 } from 'firebase/firestore';
+import { compareStandings } from '../../utils/standings';
 import type {
     LeagueTeam, LeagueMatch, LeagueDates, LeagueBonus,
     LeagueRule, BonusDefinition, PastLeague, Member
@@ -295,7 +296,7 @@ export const autoArchiveWinterLeagueIfNeeded = async (): Promise<boolean> => {
 
         const sorted = Object.values(stats)
             .filter(s => s.points > 0 || s.attendanceCount > 0 || s.bonusPoints !== 0)
-            .sort((a, b) => b.points !== a.points ? b.points - a.points : b.attendanceCount - a.attendanceCount);
+            .sort(compareStandings);
 
         const winnerId = sorted.length > 0 ? sorted[0].member.id : '';
         const endYear = dates.endDate.split('-')[0];

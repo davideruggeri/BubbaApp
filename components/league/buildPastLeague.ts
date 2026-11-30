@@ -28,7 +28,8 @@ export function buildPastLeague(
             points: s.points,
             attendanceCount: s.attendanceCount,
             bonusPoints: s.bonusPoints,
-            rank: index + 1
+            // Pari punti = stessa posizione, chi segue scala (1, 2, 2, 4): la classifica e' gia' ordinata
+            rank: standings.findIndex(x => x.points === s.points) + 1
         }))
     };
 }

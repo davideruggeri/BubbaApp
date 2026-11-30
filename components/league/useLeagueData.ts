@@ -1,4 +1,5 @@
 import { toLocalISODate } from '../../utils/date';
+import { compareStandings } from '../../utils/standings';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import {
     subscribeToLeagueDates,
@@ -206,17 +207,13 @@ export function useLeagueData(initialLeagueType: LeagueType = 'winter') {
             }
         });
 
-        const sorted = Object.values(stats)
-            .sort((a, b) => {
-                if (b.points !== a.points) return b.points - a.points;
-                return b.attendanceCount - a.attendanceCount;
-            });
+        const sorted = Object.values(stats).sort(compareStandings);
 
         return sorted.map((item, index) => {
             let rank = index + 1;
             if (index > 0) {
                 const prev = sorted[index - 1];
-                if (prev.points === item.points && prev.attendanceCount === item.attendanceCount) {
+                if (prev.points === item.points) {
                     rank = prev.rank || index + 1;
                 }
             }

@@ -23,9 +23,9 @@ export const HomeTopAttendanceCard: React.FC<HomeTopAttendanceCardProps> = ({
     onFindEgg,
 }) => {
     const top = topMembers.slice(0, 3);
-    // Livello del gradino per posizione in classifica: i pari merito stanno alla stessa altezza
-    const levels = Array.from(new Set(top.map(m => m.rank))).sort((a, b) => a - b);
-    const hasTies = levels.length < top.length;
+    // Il gradino segue la posizione in classifica: i pari merito stanno alla stessa altezza
+    // e chi viene dopo scala (1, 1, 3: non c'e' il secondo)
+    const hasTies = new Set(top.map(m => m.rank)).size < top.length;
     // Senza pari merito: secondo, primo, terzo. Con pari merito: in ordine, cosi' restano vicini
     const order = (hasTies ? [0, 1, 2] : [1, 0, 2]).filter(i => i < top.length);
 
@@ -44,10 +44,10 @@ export const HomeTopAttendanceCard: React.FC<HomeTopAttendanceCardProps> = ({
             <View style={styles.podium}>
                 {order.map(i => {
                     const item = top[i];
-                    const level = levels.indexOf(item.rank);
+                    const level = Math.min(item.rank, 3) - 1;
                     return (
                         <View key={item.id} style={styles.podiumCol}>
-                            <Text style={styles.podiumMedal}>{medalFor(level + 1)}</Text>
+                            <Text style={styles.podiumMedal}>{medalFor(item.rank)}</Text>
                             <Text style={[styles.podiumName, { color: theme.colors.text }]} numberOfLines={1}>
                                 {item.nickname ? item.nickname : item.firstName}
                             </Text>

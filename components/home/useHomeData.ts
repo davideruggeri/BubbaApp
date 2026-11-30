@@ -1,4 +1,5 @@
 import { toLocalISODate } from '../../utils/date';
+import { compareStandings } from '../../utils/standings';
 import { useState, useEffect, useRef } from 'react';
 import { Animated } from 'react-native';
 import {
@@ -247,10 +248,7 @@ export function useHomeData(stagioneCorrente: string, userProfile: any) {
                                 });
 
                                 const sortedStandings = Object.values(stats)
-                                    .sort((a, b) => {
-                                        if (b.points !== a.points) return b.points - a.points;
-                                        return b.attendanceCount - a.attendanceCount;
-                                    })
+                                    .sort(compareStandings)
                                     .slice(0, 3);
 
                                 setLeagueStandings(sortedStandings);

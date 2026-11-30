@@ -25,7 +25,8 @@ function legacyBuild(leagueType, leagueDates, standings, bonuses) {
             points: s.points,
             attendanceCount: s.attendanceCount,
             bonusPoints: s.bonusPoints,
-            rank: index + 1
+            // pari punti = stessa posizione, chi segue scala (1, 2, 2, 4)
+            rank: standings.findIndex(x => x.points === s.points) + 1
         }))
     };
 }
@@ -89,9 +90,9 @@ describe('buildPastLeague', () => {
         assert.deepEqual(ids, ['b2', 'b3', 'b4']);
     });
 
-    it('numera la classifica da 1 e usa il nome se manca il nickname', () => {
+    it('numera la classifica da 1, i pari punti hanno la stessa posizione, e usa il nome se manca il nickname', () => {
         const result = buildPastLeague('winter', dates, standings, bonuses);
-        assert.deepEqual(result.standings.map(s => s.rank), [1, 2, 3, 4]);
+        assert.deepEqual(result.standings.map(s => s.rank), [1, 2, 2, 4]);
         assert.equal(result.standings[0].name, 'Ani');
         assert.equal(result.standings[1].name, 'Bruno');
         assert.equal(result.winnerId, 'm1');

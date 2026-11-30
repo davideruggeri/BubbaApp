@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { Member } from '../../services/firestore';
 import { homeStyles as styles } from './homeStyles';
 import { medalFor } from './medals';
+import { competitionRanks } from '../../utils/standings';
 
 interface HomeLeagueCardProps {
     title: string;
@@ -17,6 +18,9 @@ export const HomeLeagueCard: React.FC<HomeLeagueCardProps> = ({
     theme,
     onPress,
 }) => {
+    // Posizioni a pari punti uguali, poi chi segue scala: 1, 1, 3 (non c'e' il secondo)
+    const ranks = competitionRanks(standings.map(s => s.points));
+
     return (
         <TouchableOpacity
             style={[styles.teamCard, { backgroundColor: theme.colors.card, borderColor: theme.colors.border }]}
@@ -27,7 +31,7 @@ export const HomeLeagueCard: React.FC<HomeLeagueCardProps> = ({
                 <Text style={[styles.teamTitle, styles.teamTitleCenter, { color: theme.colors.brandText }]}>{title}</Text>
             </View>
             {standings.map(({ member, points }, index) => {
-                const medal = medalFor(index + 1);
+                const medal = medalFor(ranks[index]);
                 return (
                     <View
                         key={member.id}
@@ -36,7 +40,7 @@ export const HomeLeagueCard: React.FC<HomeLeagueCardProps> = ({
                         {medal ? (
                             <Text style={styles.teamRank}>{medal}</Text>
                         ) : (
-                            <Text style={[styles.teamRankNumber, { color: theme.colors.textSecondary }]}>{index + 1}</Text>
+                            <Text style={[styles.teamRankNumber, { color: theme.colors.textSecondary }]}>{ranks[index]}</Text>
                         )}
                         <Text style={[styles.teamName, { color: theme.colors.text }]} numberOfLines={1}>
                             {member.nickname ? member.nickname : `${member.firstName} ${member.lastName}`}
