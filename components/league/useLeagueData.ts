@@ -1,3 +1,4 @@
+import { toLocalISODate } from '../../utils/date';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import {
     subscribeToLeagueDates,
@@ -48,7 +49,7 @@ export function useLeagueData(initialLeagueType: LeagueType = 'winter') {
 
     // Derived state for current view
     const currentEvent = currentEventIndex >= 0 && currentEventIndex < sortedEvents.length ? sortedEvents[currentEventIndex] : null;
-    const bonusDate = currentEvent ? currentEvent.date : new Date().toISOString().split('T')[0];
+    const bonusDate = currentEvent ? currentEvent.date : toLocalISODate();
 
     const [dailyAttendees, setDailyAttendees] = useState<string[]>([]);
     const [rosterMembers, setRosterMembers] = useState<RosterMember[]>([]);
@@ -118,7 +119,7 @@ export function useLeagueData(initialLeagueType: LeagueType = 'winter') {
             setEvents(fetchedEvents);
 
             if (!hasSetInitialDate && filteredEvents.length > 0 && leagueDates) {
-                const today = new Date().toISOString().split('T')[0];
+                const today = toLocalISODate();
                 let initialIndex = -1;
                 for (let i = 0; i < filteredEvents.length; i++) {
                     if (filteredEvents[i].date <= today) {

@@ -1,6 +1,7 @@
 // services/firestore/badges.ts
 // Gestione sistema Badge & Gamification a livelli
 
+import { toLocalISODate } from '../../utils/date';
 import { db } from '../../firebaseConfig';
 import { collection, query, where, getDocs } from 'firebase/firestore';
 import { calculateMemberStreaks } from './attendance';
@@ -106,7 +107,7 @@ export const calculateMemberBadges = async (memberId: string): Promise<UserBadge
     if (!memberId) return [];
 
     try {
-        const today = new Date().toISOString().split('T')[0];
+        const today = toLocalISODate();
 
         // 1. Calendario e mappatura eventi
         const calendarSnap = await getDocs(collection(db, 'calendario'));

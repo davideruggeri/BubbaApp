@@ -1,3 +1,4 @@
+import { toLocalISODate } from '../../utils/date';
 import { useState, useEffect, useRef } from 'react';
 import { Animated } from 'react-native';
 import {
@@ -91,7 +92,7 @@ export function useHomeData(stagioneCorrente: string, userProfile: any) {
     // 2. Real attendance counts for CAMPO only
     useEffect(() => {
         if (events.length === 0 || !stagioneCorrente) return;
-        const today = new Date().toISOString().split('T')[0];
+        const today = toLocalISODate();
         const pastCampoEvents = events.filter(e => {
             if (e.date > today) return false;
             return e.type === 'Campo' || e.type === 'training' || !e.type;
@@ -143,7 +144,7 @@ export function useHomeData(stagioneCorrente: string, userProfile: any) {
 
         const unsubscribeEvents = subscribeToEvents(fetchedEvents => {
             setEvents(fetchedEvents);
-            const today = new Date().toISOString().split('T')[0];
+            const today = toLocalISODate();
             const upcoming = fetchedEvents.filter(e => {
                 if (e.isArchived) return false;
                 if (e.type === 'training' || e.type === 'Campo' || e.type === 'Palestra') return false;

@@ -1,6 +1,7 @@
 // services/firestore/hallOfFame.ts
 // Gestione albo d'oro, roster tornei e member tournaments
 
+import { toLocalISODate } from '../../utils/date';
 import { db } from '../../firebaseConfig';
 import {
     collection, addDoc, deleteDoc, doc, getDoc, setDoc, updateDoc,
@@ -77,7 +78,7 @@ export const archiveEvent = async (eventId: string, placement: string, awards: s
             title: eventData.title,
             location: eventData.location || (eventData.surface ? (eventData.surface === 'erba' ? 'Erba' : 'Sabbia') : 'Unknown'),
             dateDescription: eventData.season || eventData.date,
-            date: eventData.date || new Date().toISOString().split('T')[0],
+            date: eventData.date || toLocalISODate(),
             placement,
             awards,
             roster,
@@ -142,7 +143,7 @@ export const checkAndAutoArchivePastTournaments = async (): Promise<void> => {
     if (isAutoArchivingInProgress) return;
     isAutoArchivingInProgress = true;
     try {
-        const today = new Date().toISOString().split('T')[0];
+        const today = toLocalISODate();
 
         // 1. Leggi eventi da 'calendario'
         const calSnap = await getDocs(collection(db, 'calendario'));
@@ -307,7 +308,7 @@ export const subscribeToMemberTournaments = (
 
             const tournamentsMap = new Map<string, MemberTournament>();
 
-            const today = new Date().toISOString().split('T')[0];
+            const today = toLocalISODate();
             const isFriendlyMatch = (item: any) => {
                 if (!item) return false;
                 const t = (item.type || '').toLowerCase().trim();

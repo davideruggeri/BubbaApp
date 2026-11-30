@@ -1,6 +1,7 @@
 // services/firestore/attendance.ts
 // Gestione presenze, sessioni di allenamento, statistiche e streak
 
+import { toLocalISODate } from '../../utils/date';
 import { db } from '../../firebaseConfig';
 import {
     collection, doc, getDoc, setDoc, updateDoc,
@@ -8,7 +9,7 @@ import {
     arrayUnion, arrayRemove, increment, writeBatch
 } from 'firebase/firestore';
 import type { Session, MemberStreaks, TrainingStats } from './types';
-import { getCachedStagioneCorrente, getStagioneFromDate, getSeasonStartDate } from './utils';
+import { getCachedStagioneCorrente, getStagioneFromDate, getSeasonStartDate, getSeasonEndDate } from './utils';
 
 // --- Sessioni ---
 
@@ -83,12 +84,9 @@ export const subscribeToSeasonPresenzeCounts = (
         return () => {};
     }
 
-    const seasonStart = getSeasonStartDate(stagione).toISOString().split('T')[0];
-    const seasonEndDate = new Date(getSeasonStartDate(stagione));
-    seasonEndDate.setFullYear(seasonEndDate.getFullYear() + 1);
-    seasonEndDate.setMonth(7); // agosto
-    seasonEndDate.setDate(31);
-    const seasonEnd = seasonEndDate.toISOString().split('T')[0];
+    // Date di calendario locali: toISOString() sposterebbe il 1° settembre al 31 agosto e il 31 agosto al 30
+    const seasonStart = toLocalISODate(getSeasonStartDate(stagione));
+    const seasonEnd = toLocalISODate(getSeasonEndDate(stagione));
 
     const q = query(
         collection(db, 'presenze'),
@@ -153,7 +151,7 @@ export const getMemberAttendance = async (memberId: string): Promise<string[]> =
 
 export const getTrainingStats = async (startDate: string = '2025-08-25', type: 'Campo' | 'Palestra' = 'Campo', season?: string): Promise<TrainingStats> => {
     try {
-        const today = new Date().toISOString().split('T')[0];
+        const today = toLocalISODate();
         const targetSeason = season || getCachedStagioneCorrente();
 
         const calendarSnapshot = await getDocs(collection(db, 'calendario'));
@@ -219,7 +217,7 @@ export const getTrainingStats = async (startDate: string = '2025-08-25', type: '
 export const calculateMemberStreaks = async (memberId: string, season?: string): Promise<MemberStreaks> => {
     const isAllSeasons = !season || season === 'all';
     const targetSeason = isAllSeasons ? null : season;
-    const today = new Date().toISOString().split('T')[0];
+    const today = toLocalISODate();
 
     const calSnap = await getDocs(collection(db, 'calendario'));
     const trainings: { date: string; type: 'Campo' | 'Palestra' }[] = [];
@@ -326,7 +324,7 @@ export const recalculateAllAttendanceCounts = async (season?: string) => {
     try {
         console.log("Starting attendance recalculation...");
         const targetSeason = season || getCachedStagioneCorrente();
-        const today = new Date().toISOString().split('T')[0];
+        const today = toLocalISODate();
 
         const calendarSnap = await getDocs(collection(db, 'calendario'));
         const dateTypeMap: Record<string, 'Campo' | 'Palestra'> = {};

@@ -1,3 +1,4 @@
+import { toLocalISODate } from '../utils/date';
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, ScrollView, Image, Modal, TextInput, Platform } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
@@ -128,7 +129,7 @@ export default function RosterScreen() {
 
         // Determine the date for the championship season
         // Default to today, but if linked events exist, use the LATEST date among them.
-        let champDate = new Date().toISOString().split('T')[0];
+        let champDate = toLocalISODate();
 
         if (selectedLinkedEvents.length > 0) {
             const linkedEventObjects = linkableEvents.filter(e => selectedLinkedEvents.includes(e.id));

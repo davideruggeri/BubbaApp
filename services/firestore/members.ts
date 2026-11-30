@@ -1,6 +1,7 @@
 // services/firestore/members.ts
 // Gestione indirizzario (membri del team)
 
+import { toLocalISODate } from '../../utils/date';
 import { db } from '../../firebaseConfig';
 import { collection, addDoc, deleteDoc, doc, onSnapshot, query, updateDoc } from 'firebase/firestore';
 import type { Member } from './types';
@@ -40,7 +41,7 @@ export const isMemberActiveAtDate = (member: Partial<Member> | null | undefined,
  * Verifica se un membro è attualmente attivo (alla data odierna).
  */
 export const isMemberCurrentlyActive = (member: Partial<Member> | null | undefined): boolean => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = toLocalISODate();
     return isMemberActiveAtDate(member, today);
 };
 
@@ -124,7 +125,7 @@ export const pauseMember = async (
     reason?: string
 ) => {
     try {
-        const today = new Date().toISOString().split('T')[0];
+        const today = toLocalISODate();
         const effectiveStartDate = startDate || today;
         const currentPeriods = member.inactivityPeriods ? [...member.inactivityPeriods] : [];
 
@@ -162,7 +163,7 @@ export const pauseMember = async (
  */
 export const reactivateMember = async (member: Member, returnDate?: string) => {
     try {
-        const today = new Date().toISOString().split('T')[0];
+        const today = toLocalISODate();
         const effectiveReturnDate = returnDate || today;
 
         let updatedPeriods = member.inactivityPeriods ? [...member.inactivityPeriods] : [];

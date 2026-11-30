@@ -1,3 +1,4 @@
+import { toLocalISODate } from '../utils/date';
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, TextInput, Modal, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -81,7 +82,7 @@ export default function DirectoryScreen() {
                     `Vuoi salvare le modifiche per ${firstName} ${lastName}?`,
                     async () => {
                         try {
-                            const today = new Date().toISOString().split('T')[0];
+                            const today = toLocalISODate();
                             let updatedPeriods = [...inactivityPeriods];
                             let newInactiveSince: string | null = null;
 
@@ -192,7 +193,7 @@ export default function DirectoryScreen() {
     const openEditModal = (member: Member) => {
         const currentlyActive = isMemberCurrentlyActive(member);
         const periods = member.inactivityPeriods ? [...member.inactivityPeriods] : [];
-        const today = new Date().toISOString().split('T')[0];
+        const today = toLocalISODate();
         const activePeriod = periods.find(p => p.startDate <= today && (!p.endDate || p.endDate >= today))
             || (periods.length > 0 ? periods[periods.length - 1] : null);
 
@@ -250,7 +251,7 @@ export default function DirectoryScreen() {
 
     const renderItem = ({ item }: { item: Member }) => {
         const isCurrentActive = isMemberCurrentlyActive(item);
-        const today = new Date().toISOString().split('T')[0];
+        const today = toLocalISODate();
         const currentPeriod = item.inactivityPeriods?.find(p => p.startDate <= today && (!p.endDate || p.endDate >= today));
 
         return (

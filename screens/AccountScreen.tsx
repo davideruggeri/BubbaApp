@@ -1,3 +1,4 @@
+import { toLocalISODate } from '../utils/date';
 import React, { useState, useEffect } from 'react';
 import {
     View, Text, StyleSheet, TouchableOpacity, ScrollView,
@@ -105,7 +106,7 @@ export default function AccountScreen() {
                 userProfile.memberId,
                 stagioneCorrente,
                 (tournaments) => {
-                    const today = new Date().toISOString().split('T')[0];
+                    const today = toLocalISODate();
                     const isFriendly = (t: MemberTournament) => {
                         const lowType = (t.type || '').toLowerCase().trim();
                         const lowTitle = (t.title || '').toLowerCase().trim();

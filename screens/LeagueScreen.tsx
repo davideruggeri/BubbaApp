@@ -1,3 +1,4 @@
+import { toLocalISODate } from '../utils/date';
 import * as React from 'react';
 import { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
@@ -32,7 +33,7 @@ export default function LeagueScreen() {
     // Modals visibility state
     const [bonusModalVisible, setBonusModalVisible] = useState(false);
     const [bonusModalMemberId, setBonusModalMemberId] = useState<string>('');
-    const [bonusModalCustomDate, setBonusModalCustomDate] = useState<string>(new Date().toISOString().split('T')[0]);
+    const [bonusModalCustomDate, setBonusModalCustomDate] = useState<string>(toLocalISODate());
 
     const [datesModalVisible, setDatesModalVisible] = useState(false);
     const [showStartPicker, setShowStartPicker] = useState(false);
@@ -103,7 +104,7 @@ export default function LeagueScreen() {
 
     const handleOpenAddExtraBonus = () => {
         setBonusModalMemberId(members[0]?.id || '');
-        setBonusModalCustomDate(new Date().toISOString().split('T')[0]);
+        setBonusModalCustomDate(toLocalISODate());
         setBonusModalVisible(true);
     };
 

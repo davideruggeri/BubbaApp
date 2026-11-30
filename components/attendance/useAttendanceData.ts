@@ -1,3 +1,4 @@
+import { toLocalISODate } from '../../utils/date';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import {
@@ -65,7 +66,7 @@ export function useAttendanceData(stagioneCorrente: string, isBubbaOnly?: boolea
 
     const checkAutoNavigation = useCallback(() => {
         if (allEvents.length === 0) return;
-        const today = new Date().toISOString().split('T')[0];
+        const today = toLocalISODate();
 
         if (lastAutoDateRef.current === today) {
             return;
@@ -129,7 +130,7 @@ export function useAttendanceData(stagioneCorrente: string, isBubbaOnly?: boolea
 
         if (dates.length > 0) {
             if (!currentDate || !dates.includes(currentDate)) {
-                const today = new Date().toISOString().split('T')[0];
+                const today = toLocalISODate();
                 const bestDate = dates.find(d => d >= today) || dates[dates.length - 1];
                 setCurrentDate(bestDate);
             }
@@ -143,7 +144,7 @@ export function useAttendanceData(stagioneCorrente: string, isBubbaOnly?: boolea
     useEffect(() => {
         if (allEvents.length === 0 || !stagioneCorrente) return;
 
-        const today = new Date().toISOString().split('T')[0];
+        const today = toLocalISODate();
 
         const pastCampoEvents = allEvents.filter(event => {
             if (event.date > today) return false;
@@ -280,7 +281,7 @@ export function useAttendanceData(stagioneCorrente: string, isBubbaOnly?: boolea
         setHistoryModalVisible(true);
         try {
             const attendedDates = await getMemberAttendance(member.id);
-            const today = new Date().toISOString().split('T')[0];
+            const today = toLocalISODate();
 
             const pastEvents = allEvents.filter(e => {
                 if (e.date >= today) return false;

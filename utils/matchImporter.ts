@@ -1,5 +1,6 @@
 // utils/matchImporter.ts
 // Importatore partite da Backup JSON ed Excel (.xlsx) di StatistichePartita
+import { toLocalISODate } from './date';
 import * as XLSX from 'xlsx';
 import { MatchAnalysis, MatchEvent, MatchRosterPlayer } from '../services/firestore/types';
 import { Member } from '../services/firestore/types';
@@ -296,7 +297,7 @@ export function parseJSONBackup(
 
         results.push({
             opponent: g.opp || 'Avversario',
-            date: g.date || new Date().toISOString().split('T')[0],
+            date: g.date || toLocalISODate(),
             pullFirst: g.pullFirst || 'us',
             firstRatio: g.firstRatio || 'F',
             dir0: g.dir0 || 'R',
@@ -450,7 +451,7 @@ function parseFromEventSheet(
 
     for (const [opp, rows] of gamesByOpp.entries()) {
         const teamInfo = teamRows.find(tr => tr['Partita'] === opp) || {};
-        const date = teamInfo['Data'] || new Date().toISOString().split('T')[0];
+        const date = teamInfo['Data'] || toLocalISODate();
 
         // Linee di questa partita
         const gameLineRows = lineRows.filter(lr => lr['Partita'] === opp);
@@ -660,7 +661,7 @@ function parseFromScoutSheets(workbook: XLSX.WorkBook, sheetNames: string[], mem
 
         // Cella titolo riga 2 (index 1), colonna B (index 1)
         const titleCell = rows[1]?.[1] || '';
-        let date = new Date().toISOString().split('T')[0];
+        let date = toLocalISODate();
         const dateMatch = String(titleCell).match(/\d{4}-\d{2}-\d{2}/);
         if (dateMatch) date = dateMatch[0];
 

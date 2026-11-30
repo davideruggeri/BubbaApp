@@ -1,3 +1,4 @@
+import { toLocalISODate } from '../utils/date';
 import React, { useEffect, useState, useMemo } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image, Modal, FlatList, TextInput, ScrollView, ActivityIndicator, Platform, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -964,7 +965,7 @@ export default function WorldMapScreen() {
                                 type: 'location',
                                 title: '',
                                 locationName: prefilledLocation,
-                                date: new Date().toISOString().split('T')[0],
+                                date: toLocalISODate(),
                                 latitude: companion ? companion.latitude : 0,
                                 longitude: companion ? companion.longitude : 0,
                                 isCurifSticker: categoryFilter === 'stickers',
@@ -1347,7 +1348,7 @@ const AddLocationModal = ({
     const [title, setTitle] = useState(initialItem?.title || '');
     const [locationName, setLocationName] = useState(initialItem?.locationName || '');
     const [description, setDescription] = useState(initialItem?.description || '');
-    const [date, setDate] = useState(initialItem?.date || new Date().toISOString().split('T')[0]);
+    const [date, setDate] = useState(initialItem?.date || toLocalISODate());
     const [latitude, setLatitude] = useState(initialItem?.latitude ? initialItem.latitude.toString() : '');
     const [longitude, setLongitude] = useState(initialItem?.longitude ? initialItem.longitude.toString() : '');
     const [images, setImages] = useState<string[]>(initialItem?.images || []);

@@ -1,6 +1,7 @@
 // components/tournamentDetail/CreateTournamentMatchModal.tsx
 // Modal semplificato per creare una nuova partita all'interno di un torneo
 
+import { toLocalISODate } from '../../utils/date';
 import React, { useState, useEffect } from 'react';
 import { View, Text, Modal, ScrollView, TouchableOpacity, TextInput, KeyboardAvoidingView, Platform } from 'react-native';
 import { MatchRosterPlayer } from '../../services/firestore/types';
@@ -81,7 +82,7 @@ export const CreateTournamentMatchModal: React.FC<Props> = ({
 }) => {
     const { theme } = useTheme();
     const [opponent, setOpponent] = useState('');
-    const [date, setDate] = useState(tournamentDays[0] || new Date().toISOString().split('T')[0]);
+    const [date, setDate] = useState(tournamentDays[0] || toLocalISODate());
     const [firstRatio, setFirstRatio] = useState<'M' | 'F'>('M');
     const [pullFirst, setPullFirst] = useState<'us' | 'them'>('them');
     const [dir0, setDir0] = useState<'R' | 'L'>('R');

@@ -1,3 +1,4 @@
+import { toLocalISODate } from '../utils/date';
 import React, { useState, useMemo } from 'react';
 import {
     View,
@@ -225,7 +226,7 @@ export default function AnalisiPartitaScreen() {
             const matchData: Partial<MatchAnalysis> = {
                 opponent: opponent.trim(),
                 surface,
-                date: date || new Date().toISOString().split('T')[0],
+                date: date || toLocalISODate(),
                 pullFirst,
                 firstRatio,
                 dir0,

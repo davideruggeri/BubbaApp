@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { db } from '../firebaseConfig';
 import { setCachedStagioneCorrente } from '../services/firestore';
+import { toLocalISODate } from '../utils/date';
 
 export interface StagioneCorrente {
     stagioneCorrente: string;
@@ -38,7 +39,7 @@ interface SeasonContextType {
     getStagioneFromDate: (dateStr: string) => string;
 }
 
-const defaultCurrentSeason = getStagioneFromDate(new Date().toISOString());
+const defaultCurrentSeason = getStagioneFromDate(toLocalISODate());
 
 const SeasonContext = createContext<SeasonContextType>({
     stagioneCorrente: defaultCurrentSeason,

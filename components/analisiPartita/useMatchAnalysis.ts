@@ -1,3 +1,4 @@
+import { toLocalISODate } from '../../utils/date';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Platform } from 'react-native';
 import {
@@ -91,7 +92,7 @@ export function useMatchAnalysis({ stagioneCorrente }: UseMatchAnalysisProps) {
                         uniqueMap.set(norm, {
                             id: m.eventId || `existing_${m.eventName.trim()}`,
                             title: m.eventName.trim(),
-                            date: m.date || new Date().toISOString().split('T')[0],
+                            date: m.date || toLocalISODate(),
                             type: 'tournament',
                             description: 'Torneo già registrato'
                         } as Event);
