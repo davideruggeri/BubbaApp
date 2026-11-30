@@ -168,12 +168,12 @@ export const homeStyles = StyleSheet.create({
     tourTitle: {
         fontSize: 18,
         fontWeight: 'bold',
-        textAlign: 'center',
+        textAlign: 'left',
     },
     tourAwards: {
         fontSize: 14,
         marginTop: 4,
-        textAlign: 'center',
+        textAlign: 'left',
     },
     teamTitleCenter: {
         textAlign: 'center',
