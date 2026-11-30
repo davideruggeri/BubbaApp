@@ -15,6 +15,7 @@ import { leagueStyles as styles } from './leagueStyles';
 import { useTheme } from '../../context/ThemeContext';
 import { showAlert, showConfirmation } from '../../utils/alert';
 import { saveLeagueRules, saveBonusDefinitions } from '../../services/firestore';
+import { collectRules, collectBonusDefinitions } from './leagueSettingsDrafts';
 
 interface LeagueSettingsModalProps {
     visible: boolean;
@@ -70,13 +71,25 @@ export const LeagueSettingsModal: React.FC<LeagueSettingsModalProps> = ({
         }
     }, [visible, rules, bonusDefinitions]);
 
+    // "Salva" include anche la nuova regola scritta e non ancora aggiunta e la modifica ancora aperta
     const handleSaveRules = () => {
+        const { items: rulesToSave, error } = collectRules(
+            localRules,
+            newRule,
+            editingRuleId ? { id: editingRuleId, data: editingRuleData } : null
+        );
+        if (error) {
+            showAlert("Regola incompleta", error);
+            return;
+        }
+        const addedRule = rulesToSave.length > localRules.length ? " Verrà aggiunta anche la nuova regola." : "";
+
         showConfirmation(
             "Salva Regole Lega",
-            `Vuoi salvare le modifiche alle regole del campionato ${leagueType === 'winter' ? 'Invernale' : 'Estivo'}?`,
+            `Vuoi salvare le modifiche alle regole del campionato ${leagueType === 'winter' ? 'Invernale' : 'Estivo'}?${addedRule}`,
             async () => {
                 try {
-                    await saveLeagueRules(leagueType, localRules);
+                    await saveLeagueRules(leagueType, rulesToSave);
                     onClose();
                     showAlert("Successo", "Regole salvate correttamente.");
                 } catch (e) {
@@ -87,13 +100,25 @@ export const LeagueSettingsModal: React.FC<LeagueSettingsModalProps> = ({
         );
     };
 
+    // "Salva" include anche il nuovo bonus scritto e non ancora aggiunto e la modifica ancora aperta
     const handleSaveBonuses = () => {
+        const { items: bonusesToSave, error } = collectBonusDefinitions(
+            localBonusDefinitions,
+            newBonusDef,
+            editingBonusId ? { id: editingBonusId, data: editingBonusData } : null
+        );
+        if (error) {
+            showAlert("Bonus incompleto", error);
+            return;
+        }
+        const addedBonus = bonusesToSave.length > localBonusDefinitions.length ? " Verrà aggiunto anche il nuovo bonus." : "";
+
         showConfirmation(
             "Salva Bonus Lega",
-            `Vuoi salvare le modifiche ai bonus del campionato ${leagueType === 'winter' ? 'Invernale' : 'Estivo'}?`,
+            `Vuoi salvare le modifiche ai bonus del campionato ${leagueType === 'winter' ? 'Invernale' : 'Estivo'}?${addedBonus}`,
             async () => {
                 try {
-                    await saveBonusDefinitions(leagueType, localBonusDefinitions);
+                    await saveBonusDefinitions(leagueType, bonusesToSave);
                     onClose();
                     showAlert("Successo", "Bonus salvati correttamente.");
                 } catch (e) {
