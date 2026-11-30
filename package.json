@@ -6,7 +6,8 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-bubba \"node --test --test-concurrency=1 tests/rules/*.test.mjs\""
   },
   "dependencies": {
     "@expo/metro-runtime": "~55.0.12",
@@ -39,6 +40,7 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
     "@types/leaflet": "^1.9.21",
     "@types/react": "~19.2.10",
     "@types/react-leaflet": "^2.8.3",
