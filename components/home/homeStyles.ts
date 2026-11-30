@@ -1,5 +1,18 @@
 import { StyleSheet } from 'react-native';
 
+// Scala tipografica della Home: tutti i testi usano solo questi corpi e due pesi (normale e bold).
+// I font sono quelli di sistema; l'unico carattere speciale e' il titolo "BUBBA APP" (ScreenTitle).
+const TYPE = {
+    caption: 12, // etichette piccole, conteggi
+    body: 14, // testo secondario: tipo evento, premi, punti, mesi
+    base: 16, // titoli di sezione e nomi nelle liste
+    feature: 20, // nome del torneo, posizione nei tornei, partita live
+    hero: 28, // nome del prossimo evento, punteggio live
+    display: 32, // data del prossimo evento
+};
+// Emoji usate come segnaposto: due sole misure
+const EMOJI = { list: 24, large: 32 };
+
 export const homeStyles = StyleSheet.create({
     container: {
         flex: 1,
@@ -30,25 +43,8 @@ export const homeStyles = StyleSheet.create({
         transform: [{ rotate: '-10deg' }],
         zIndex: 10,
     },
-    sectionContainer: {
-        width: '100%',
-        backgroundColor: '#f0f2f5',
-        borderRadius: 16,
-        padding: 20,
-        marginBottom: 20,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 3.84,
-        elevation: 5,
-    },
-    sectionTitle: {
-        fontSize: 22,
-        fontWeight: 'bold',
-        color: '#003399',
-        marginBottom: 15,
-        textAlign: 'center',
-    },
+
+    // Banner Wrapped
     wrappedBanner: {
         width: '100%',
         backgroundColor: '#0F0C20',
@@ -77,8 +73,8 @@ export const homeStyles = StyleSheet.create({
     wrappedBadge: {
         backgroundColor: '#FF007F',
         color: '#FFF',
-        fontSize: 9,
-        fontWeight: '900',
+        fontSize: TYPE.caption,
+        fontWeight: 'bold',
         letterSpacing: 1,
         paddingHorizontal: 6,
         paddingVertical: 2,
@@ -87,23 +83,23 @@ export const homeStyles = StyleSheet.create({
     },
     wrappedSeasonText: {
         color: '#FF007FCC',
-        fontSize: 11,
+        fontSize: TYPE.caption,
         fontWeight: 'bold',
     },
     wrappedBannerTitle: {
         color: '#FFFFFF',
-        fontSize: 16,
+        fontSize: TYPE.base,
         fontWeight: 'bold',
-        marginTop: 3,
+        marginTop: 4,
     },
     wrappedBannerSub: {
         color: '#FFFFFF99',
-        fontSize: 12,
-        marginTop: 2,
-        lineHeight: 16,
+        fontSize: TYPE.body,
+        marginTop: 4,
+        lineHeight: 20,
     },
     wrappedBannerAction: {
-        marginTop: 10,
+        marginTop: 12,
         paddingTop: 8,
         borderTopWidth: 1,
         borderTopColor: '#FFFFFF18',
@@ -112,111 +108,51 @@ export const homeStyles = StyleSheet.create({
     wrappedActionText: {
         color: '#FF007F',
         fontWeight: 'bold',
-        fontSize: 13,
+        fontSize: TYPE.body,
     },
-    // Stile squadra: schede tonde con bordo marcato, blocco evento pieno, podio
-    teamCard: {
+
+    // Partita live
+    liveBanner: {
         width: '100%',
-        borderRadius: 20,
-        borderWidth: 1.5,
         padding: 16,
-        marginBottom: 16,
-    },
-    teamTitle: {
-        fontSize: 16,
-        fontWeight: 'bold',
-    },
-    teamHeader: {
+        borderRadius: 12,
+        marginBottom: 20,
         alignItems: 'center',
-        marginBottom: 12,
+        borderWidth: 2,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.2,
+        shadowRadius: 4,
+        elevation: 5,
     },
-    teamMeta: {
-        fontSize: 14,
-        marginTop: 4,
-    },
-    // Ultimi tornei: scheda in evidenza, voci centrate
-    tourCard: {
-        width: '100%',
-        borderRadius: 20,
-        borderWidth: 1.5,
-        padding: 20,
-        marginBottom: 16,
-    },
-    tourEntry: {
+    liveHeader: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 12,
-        paddingVertical: 12,
-        paddingHorizontal: 8,
+        marginBottom: 4,
     },
-    tourMedal: {
-        width: 40,
-        fontSize: 36,
-        lineHeight: 44,
-        textAlign: 'right',
-    },
-    tourPlace: {
-        width: 40,
-        fontSize: 24,
+    liveMatchTitle: {
+        fontSize: TYPE.feature,
         fontWeight: 'bold',
-        lineHeight: 44,
-        textAlign: 'right',
+        marginBottom: 4,
     },
-    tourInfo: {
-        flex: 1,
-    },
-    tourTitle: {
-        fontSize: 18,
-        fontWeight: 'bold',
-        textAlign: 'left',
-    },
-    tourAwards: {
-        fontSize: 14,
-        marginTop: 4,
-        textAlign: 'left',
-    },
-    teamTitleCenter: {
-        textAlign: 'center',
-    },
-    teamRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingVertical: 8,
-        gap: 12,
-    },
-    teamRowDivider: {
-        borderTopWidth: StyleSheet.hairlineWidth,
-    },
-    teamRank: {
-        width: 32,
-        fontSize: 24,
-        textAlign: 'center',
-    },
-    teamRankNumber: {
-        width: 32,
-        fontSize: 16,
-        fontWeight: 'bold',
-        textAlign: 'center',
-    },
-    teamName: {
-        flex: 1,
-        fontSize: 16,
+    liveScore: {
+        fontSize: TYPE.hero,
         fontWeight: 'bold',
     },
-    teamSub: {
-        fontSize: 14,
-        marginTop: 4,
-    },
-    teamValue: {
-        fontSize: 14,
-        fontVariant: ['tabular-nums'],
-    },
+
+    // Prossimo evento: blocco pieno nel colore del brand
     eventHero: {
         width: '100%',
         borderRadius: 24,
         padding: 20,
         marginBottom: 16,
         alignItems: 'center',
+    },
+    eventHeroLabel: {
+        color: '#FFFFFF',
+        fontSize: TYPE.base,
+        fontWeight: 'bold',
+        textAlign: 'center',
     },
     eventHeroRow: {
         flexDirection: 'row',
@@ -234,33 +170,83 @@ export const homeStyles = StyleSheet.create({
     },
     eventHeroDay: {
         color: '#FFFFFF',
-        fontSize: 32,
+        fontSize: TYPE.display,
         lineHeight: 36,
         fontWeight: 'bold',
         fontVariant: ['tabular-nums'],
     },
     eventHeroMonth: {
         color: '#FFFFFF',
-        fontSize: 14,
-    },
-    eventHeroLabel: {
-        color: '#FFFFFFCC',
-        fontSize: 12,
-        textAlign: 'center',
+        fontSize: TYPE.body,
     },
     eventHeroTitle: {
         color: '#FFFFFF',
-        fontSize: 28,
+        fontSize: TYPE.hero,
         lineHeight: 32,
         fontWeight: 'bold',
         textAlign: 'center',
     },
     eventHeroType: {
         color: '#FFFFFFE6',
-        fontSize: 14,
+        fontSize: TYPE.body,
         marginTop: 4,
         textAlign: 'center',
     },
+
+    // Schede di classifica (presenze, lega)
+    teamCard: {
+        width: '100%',
+        borderRadius: 20,
+        borderWidth: 1.5,
+        padding: 16,
+        marginBottom: 16,
+    },
+    teamHeader: {
+        alignItems: 'center',
+        marginBottom: 12,
+    },
+    teamTitle: {
+        fontSize: TYPE.base,
+        fontWeight: 'bold',
+    },
+    teamTitleCenter: {
+        textAlign: 'center',
+    },
+    teamMeta: {
+        fontSize: TYPE.body,
+        marginTop: 4,
+    },
+    teamRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingVertical: 8,
+        gap: 12,
+    },
+    teamRowDivider: {
+        borderTopWidth: StyleSheet.hairlineWidth,
+    },
+    teamRank: {
+        width: 32,
+        fontSize: EMOJI.list,
+        textAlign: 'center',
+    },
+    teamRankNumber: {
+        width: 32,
+        fontSize: TYPE.base,
+        fontWeight: 'bold',
+        textAlign: 'center',
+    },
+    teamName: {
+        flex: 1,
+        fontSize: TYPE.base,
+        fontWeight: 'bold',
+    },
+    teamValue: {
+        fontSize: TYPE.body,
+        fontVariant: ['tabular-nums'],
+    },
+
+    // Podio presenze
     podium: {
         flexDirection: 'row',
         alignItems: 'flex-end',
@@ -271,16 +257,16 @@ export const homeStyles = StyleSheet.create({
         alignItems: 'center',
     },
     podiumMedal: {
-        fontSize: 32,
+        fontSize: EMOJI.large,
         marginBottom: 4,
     },
     podiumName: {
-        fontSize: 14,
+        fontSize: TYPE.base,
         fontWeight: 'bold',
         textAlign: 'center',
     },
     podiumCount: {
-        fontSize: 12,
+        fontSize: TYPE.caption,
         marginBottom: 8,
     },
     podiumBase: {
@@ -288,113 +274,46 @@ export const homeStyles = StyleSheet.create({
         borderTopLeftRadius: 12,
         borderTopRightRadius: 12,
     },
-    seasonTitleSmall: {
-        fontSize: 14,
-        fontWeight: 'normal',
+
+    // Ultimi tornei: colonna posizione fissa, nome subito accanto
+    tourCard: {
+        width: '100%',
+        borderRadius: 20,
+        borderWidth: 1.5,
+        padding: 20,
+        marginBottom: 16,
     },
-    memberCard: {
+    tourEntry: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#fff',
-        padding: 15,
-        borderRadius: 12,
-        marginBottom: 10,
+        gap: 12,
+        paddingVertical: 12,
+        paddingHorizontal: 8,
     },
-    rank: {
-        fontSize: 22,
-        fontWeight: 'bold',
-        color: '#003399',
-        marginRight: 15,
+    tourMedal: {
         width: 40,
-        textAlign: 'center',
+        fontSize: EMOJI.large,
+        lineHeight: 40,
+        textAlign: 'right',
     },
-    memberInfo: {
+    tourPlace: {
+        width: 40,
+        fontSize: TYPE.feature,
+        fontWeight: 'bold',
+        lineHeight: 40,
+        textAlign: 'right',
+    },
+    tourInfo: {
         flex: 1,
     },
-    memberName: {
-        fontSize: 18,
+    tourTitle: {
+        fontSize: TYPE.feature,
         fontWeight: 'bold',
-        color: '#333',
+        textAlign: 'left',
     },
-    attendanceCount: {
-        fontSize: 14,
-        color: '#666',
-    },
-    tournamentCard: {
-        backgroundColor: '#fff',
-        padding: 15,
-        borderRadius: 12,
-        marginBottom: 10,
-        alignItems: 'center',
-    },
-    tournamentTitle: {
-        fontSize: 18,
-        fontWeight: 'bold',
-        color: '#333',
-        marginBottom: 5,
-    },
-    tournamentPlacement: {
-        fontSize: 16,
-        fontWeight: 'bold',
-        marginBottom: 5,
-    },
-    tournamentAwards: {
-        fontSize: 14,
-        color: '#666',
-        fontStyle: 'italic',
-    },
-    eventCard: {
-        backgroundColor: '#fff',
-        padding: 15,
-        borderRadius: 12,
-        marginBottom: 10,
-        alignItems: 'center',
-        borderLeftWidth: 5,
-        borderLeftColor: '#003399',
-    },
-    eventTitle: {
-        fontSize: 20,
-        fontWeight: 'bold',
-        color: '#333',
-        marginBottom: 5,
-    },
-    eventDate: {
-        fontSize: 16,
-        color: '#666',
-        marginBottom: 5,
-        fontWeight: '600',
-    },
-    eventType: {
-        fontSize: 14,
-        color: '#003399',
-        fontWeight: 'bold',
-        letterSpacing: 1,
-    },
-    liveBanner: {
-        width: '100%',
-        padding: 15,
-        borderRadius: 12,
-        marginBottom: 20,
-        alignItems: 'center',
-        borderWidth: 2,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.2,
-        shadowRadius: 4,
-        elevation: 5,
-    },
-    liveHeader: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 5,
-    },
-    liveMatchTitle: {
-        fontSize: 18,
-        fontWeight: 'bold',
-        marginBottom: 5,
-    },
-    liveScore: {
-        fontSize: 24,
-        fontWeight: 'bold',
+    tourAwards: {
+        fontSize: TYPE.body,
+        marginTop: 4,
+        textAlign: 'left',
     },
 });

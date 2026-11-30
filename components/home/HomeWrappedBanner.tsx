@@ -16,7 +16,7 @@ export const HomeWrappedBanner: React.FC<HomeWrappedBannerProps> = ({ season, on
         >
             <View style={styles.wrappedBannerLeft}>
                 <View style={styles.wrappedIconCircle}>
-                    <Text style={{ fontSize: 28 }}>🎁</Text>
+                    <Text style={{ fontSize: 24 }}>🎁</Text>
                 </View>
                 <View style={{ flex: 1, marginLeft: 12 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
