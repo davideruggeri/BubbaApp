@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 // Il fuso va impostato prima di creare qualsiasi Date: i test descrivono il comportamento in Italia
 process.env.TZ = 'Europe/Rome';
 
-const { toLocalISODate } = await import('../../utils/date.ts');
+const { toLocalISODate, isChristmasPeriod } = await import('../../utils/date.ts');
 const { getSeasonStartDate, getSeasonEndDate } = await import('../../services/firestore/utils.ts');
 
 describe('toLocalISODate (fuso Europe/Rome)', () => {
@@ -41,6 +41,27 @@ describe('toLocalISODate (fuso Europe/Rome)', () => {
 
     it('aggiunge lo zero a mese e giorno a una cifra', () => {
         assert.equal(toLocalISODate(new Date(2026, 2, 5)), '2026-03-05');
+    });
+});
+
+describe('isChristmasPeriod', () => {
+    it('il 30 novembre è ancora fuori, dal 1 dicembre è dentro', () => {
+        assert.equal(isChristmasPeriod(new Date(2026, 10, 30, 23, 59)), false);
+        assert.equal(isChristmasPeriod(new Date(2026, 11, 1, 0, 0)), true);
+    });
+
+    it('dicembre intero è dentro, fino al 31', () => {
+        assert.equal(isChristmasPeriod(new Date(2026, 11, 31, 23, 59)), true);
+    });
+
+    it("gennaio è dentro fino all'8, il 9 è fuori", () => {
+        assert.equal(isChristmasPeriod(new Date(2027, 0, 1)), true);
+        assert.equal(isChristmasPeriod(new Date(2027, 0, 8, 23, 59)), true);
+        assert.equal(isChristmasPeriod(new Date(2027, 0, 9)), false);
+    });
+
+    it('nel resto dell’anno è fuori', () => {
+        assert.equal(isChristmasPeriod(new Date(2026, 6, 15)), false);
     });
 });
 

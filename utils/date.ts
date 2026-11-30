@@ -5,18 +5,17 @@ export const toLocalISODate = (date: Date = new Date()): string => {
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 };
 
-export const isChristmasPeriod = (): boolean => {
-    const now = new Date();
+export const isChristmasPeriod = (now: Date = new Date()): boolean => {
     const month = now.getMonth(); // 0-indexed (0 = Jan, 11 = Dec)
     const day = now.getDate();
 
-    // December (11) from 1st to 31st
-    if (month === 11 && day >= 1) {
+    // Dicembre (11) per intero
+    if (month === 11) {
         return true;
     }
 
-    // January (0) from 1st to 8th
-    if (month === 0 && day <= 6) {
+    // Gennaio (0) fino all'8
+    if (month === 0 && day <= 8) {
         return true;
     }
 
