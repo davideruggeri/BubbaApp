@@ -27,7 +27,7 @@ type AuthContextType = {
     loading: boolean;
     isGlobalAdmin: boolean; // isObserver (Amministratore)
     isStaff: boolean; // Game Advisor (Staff)
-    isBubbaOnly: boolean; // true se ruolo === 'Bubba' o 'pupazzo_di_neve' (sola lettura)
+    isBubbaOnly: boolean; // true per chiunque non sia staff/admin (Bubba, Pupazzo di Neve, ruolo nullo): sola lettura
     isPupazzoDiNeve: boolean; // utente base che può gestire solo i bonus della Winter League
     canEditWinterBonuses: boolean; // staff/admin oppure Pupazzo di Neve
     refreshUserProfile: () => Promise<void>;
@@ -55,17 +55,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [loading, setLoading] = useState(true);
     const [isGlobalAdmin, setIsGlobalAdmin] = useState(false);
     const [isStaff, setIsStaff] = useState(false);
-    const [isBubbaOnly, setIsBubbaOnly] = useState(false);
+    const [isBubbaOnly, setIsBubbaOnly] = useState(true); // sola lettura finché il ruolo non è noto
     const [isPupazzoDiNeve, setIsPupazzoDiNeve] = useState(false);
     const [hasNewComunicazioni, setHasNewComunicazioni] = useState(false);
 
     const applyRoleFlags = (role: GlobalRole) => {
         const isAdmin = role === 'amministratore';
-        const isPupazzo = role === 'pupazzo_di_neve';
+        const hasStaffRights = isAdmin || role === 'staff'; // Admin is also Staff
         setIsGlobalAdmin(isAdmin);
-        setIsStaff(isAdmin || role === 'staff'); // Admin is also Staff
-        setIsPupazzoDiNeve(isPupazzo);
-        setIsBubbaOnly(role === 'Bubba' || isPupazzo);
+        setIsStaff(hasStaffRights);
+        setIsPupazzoDiNeve(role === 'pupazzo_di_neve');
+        // Chiuso per default: chi non è staff/admin (Bubba, Pupazzo di Neve, ruolo nullo o sconosciuto) è in sola lettura
+        setIsBubbaOnly(!hasStaffRights);
     };
 
     const refreshUserProfile = async (): Promise<void> => {
@@ -155,7 +156,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                                 lastName: "",
                                 nickname: "",
                                 nome: fbUser.displayName || fbUser.email?.split('@')[0] || "",
-                                role: null,
+                                role: 'Bubba',
                                 theme: 'light',
                                 memberId: undefined,
                             };
