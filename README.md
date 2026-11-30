@@ -6,7 +6,7 @@ La squadra la usa per organizzare allenamenti, tornei e presenze e per raccoglie
 Sviluppata con **React Native + Expo** e **Firebase**. È pubblicata come **PWA** su Firebase Hosting, quindi i compagni la usano dal browser del telefono senza installare nulla.
 
 <p align="center">
-  <img width="160" alt="Home" src="https://github.com/user-attachments/assets/c100521f-bfec-4405-8703-a2033a083e0b" />
+  <img width="160" alt="Home" src="https://github.com/user-attachments/assets/0227e3c8-998e-4e8d-a053-d9b30c6b13bb" />
   <img width="160" alt="Calendario" src="https://github.com/user-attachments/assets/b342e9ef-e93e-4f54-a07d-6a776bceae9d" />
   <img width="160" alt="Presenze" src="https://github.com/user-attachments/assets/ba07d321-b883-4106-b274-5a164944e4bb" />
   <img width="160" alt="AnalisiParita2" src="https://github.com/user-attachments/assets/639bd19d-005e-480f-8e34-5d74d0dcf52f" />
