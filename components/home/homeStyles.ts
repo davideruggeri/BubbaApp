@@ -145,6 +145,7 @@ export const homeStyles = StyleSheet.create({
     tourEntry: {
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'center',
         gap: 16,
         paddingVertical: 12,
     },
@@ -162,7 +163,7 @@ export const homeStyles = StyleSheet.create({
         textAlign: 'center',
     },
     tourInfo: {
-        flex: 1,
+        flexShrink: 1,
     },
     tourTitle: {
         fontSize: 18,
@@ -220,12 +221,12 @@ export const homeStyles = StyleSheet.create({
     eventHeroRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        alignSelf: 'stretch',
+        justifyContent: 'center',
         gap: 16,
         marginTop: 12,
     },
     eventHeroInfo: {
-        flex: 1,
+        flexShrink: 1,
     },
     eventHeroDate: {
         minWidth: 72,

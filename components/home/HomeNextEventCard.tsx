@@ -52,6 +52,16 @@ export const HomeNextEventCard: React.FC<HomeNextEventCardProps> = ({
     const end = parseDate(nextEvent.endDate);
     const type = translateType(nextEvent.type);
 
+    // "5" / "5-6 dicembre" / "30-2 nov-dic" quando l'evento attraversa due mesi
+    let dayText = start ? String(start.day) : '';
+    let monthText = start ? start.month : '';
+    if (start && end && !(end.day === start.day && end.month === start.month)) {
+        dayText = `${start.day}-${end.day}`;
+        if (end.month !== start.month) {
+            monthText = `${start.month.slice(0, 3)}-${end.month.slice(0, 3)}`;
+        }
+    }
+
     return (
         <TouchableOpacity
             style={[styles.eventHero, { backgroundColor: theme.colors.brand }]}
@@ -64,15 +74,13 @@ export const HomeNextEventCard: React.FC<HomeNextEventCardProps> = ({
             <View style={styles.eventHeroRow}>
                 {start && (
                     <View style={styles.eventHeroDate}>
-                        <Text style={styles.eventHeroDay}>{start.day}</Text>
-                        <Text style={styles.eventHeroMonth}>{start.month}</Text>
+                        <Text style={styles.eventHeroDay}>{dayText}</Text>
+                        <Text style={styles.eventHeroMonth}>{monthText}</Text>
                     </View>
                 )}
                 <View style={styles.eventHeroInfo}>
                     <Text style={styles.eventHeroTitle}>{nextEvent.title}</Text>
-                    <Text style={styles.eventHeroType}>{type}</Text>
-                    {end && <Text style={styles.eventHeroType}>fino al {end.day} {end.month}</Text>}
-                </View>
+                    <Text style={styles.eventHeroType}>{type}</Text>                </View>
             </View>
         </TouchableOpacity>
     );
