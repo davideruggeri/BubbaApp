@@ -234,8 +234,8 @@ export const homeStyles = StyleSheet.create({
     },
     eventHeroDay: {
         color: '#FFFFFF',
-        fontSize: 44,
-        lineHeight: 48,
+        fontSize: 32,
+        lineHeight: 36,
         fontWeight: 'bold',
         fontVariant: ['tabular-nums'],
     },
@@ -250,7 +250,8 @@ export const homeStyles = StyleSheet.create({
     },
     eventHeroTitle: {
         color: '#FFFFFF',
-        fontSize: 20,
+        fontSize: 28,
+        lineHeight: 32,
         fontWeight: 'bold',
         textAlign: 'center',
     },
