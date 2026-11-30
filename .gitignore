@@ -42,3 +42,11 @@ yarn-error.*
 
 # Firebase Hosting cache
 .firebase/
+
+# Emulatore Firestore (test delle regole) e crash dump di Git Bash
+firestore-debug.log
+*.stackdump
+
+# Strumenti locali di Claude Code (piani di lavoro e configurazione)
+/.claude/
+/.claudeignore
