@@ -15,6 +15,7 @@ import ScreenTitle from '../components/ScreenTitle';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { showAlert } from '../utils/alert';
+import { jerseyOrder } from '../utils/standings';
 import BubbaWrappedModal from '../components/BubbaWrappedModal';
 import {
     subscribeToPresenzeHistory,
@@ -137,10 +138,12 @@ export default function PresenzeHistoryScreen() {
                     count,
                     perc,
                     streak,
+                    jersey: jerseyOrder(member?.jerseyNumber),
                 };
             })
             .filter(m => m.count > 0)
-            .sort((a, b) => b.count - a.count || b.perc - a.perc || a.name.localeCompare(b.name));
+            // A pari presenze: stessa posizione, ma prima chi ha il numero di maglia piu' basso (99 se manca)
+            .sort((a, b) => b.count - a.count || a.jersey - b.jersey || b.perc - a.perc || a.name.localeCompare(b.name));
 
         return assignTiedRanks(list, m => m.count);
     };

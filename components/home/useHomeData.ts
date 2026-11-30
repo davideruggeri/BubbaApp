@@ -1,5 +1,5 @@
 import { toLocalISODate } from '../../utils/date';
-import { compareStandings } from '../../utils/standings';
+import { compareStandings, jerseyOrder } from '../../utils/standings';
 import { useState, useEffect, useRef } from 'react';
 import { Animated } from 'react-native';
 import {
@@ -125,6 +125,9 @@ export function useHomeData(stagioneCorrente: string, userProfile: any) {
                 const countA = a.attendanceCount || 0;
                 const countB = b.attendanceCount || 0;
                 if (countB !== countA) return countB - countA;
+                // A pari presenze: stessa posizione, ma prima chi ha il numero di maglia piu' basso (99 se manca)
+                const byJersey = jerseyOrder(a.jerseyNumber) - jerseyOrder(b.jerseyNumber);
+                if (byJersey !== 0) return byJersey;
                 return (a.nickname || a.firstName).localeCompare(b.nickname || b.firstName);
             });
         const ranked = assignTiedRanks(sorted, m => m.attendanceCount || 0);

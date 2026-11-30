@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, Modal, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { Member, assignTiedRanks } from '../../services/firestore';
+import { jerseyOrder } from '../../utils/standings';
 import { attendanceStyles as styles } from './attendanceStyles';
 import { ViewMode } from './attendanceTypes';
 
@@ -42,6 +43,9 @@ export const AttendanceRankingModal: React.FC<AttendanceRankingModalProps> = ({
         const countA = getRankingCount(a);
         const countB = getRankingCount(b);
         if (countB !== countA) return countB - countA;
+        // A pari presenze: stessa posizione, ma prima chi ha il numero di maglia piu' basso (99 se manca)
+        const byJersey = jerseyOrder(a.jerseyNumber) - jerseyOrder(b.jerseyNumber);
+        if (byJersey !== 0) return byJersey;
         return (a.nickname || a.firstName).localeCompare(b.nickname || b.firstName);
     });
 
