@@ -137,8 +137,8 @@ export const homeStyles = StyleSheet.create({
     // Ultimi tornei: scheda in evidenza, voci centrate
     tourCard: {
         width: '100%',
-        borderRadius: 24,
-        borderWidth: 2,
+        borderRadius: 20,
+        borderWidth: 1.5,
         padding: 20,
         marginBottom: 16,
     },
@@ -209,9 +209,19 @@ export const homeStyles = StyleSheet.create({
         marginBottom: 16,
         alignItems: 'center',
     },
-    eventHeroDate: {
+    eventHeroRow: {
+        flexDirection: 'row',
         alignItems: 'center',
-        marginTop: 8,
+        alignSelf: 'stretch',
+        gap: 16,
+        marginTop: 12,
+    },
+    eventHeroInfo: {
+        flex: 1,
+    },
+    eventHeroDate: {
+        minWidth: 72,
+        alignItems: 'center',
     },
     eventHeroDay: {
         color: '#FFFFFF',
@@ -233,13 +243,10 @@ export const homeStyles = StyleSheet.create({
         color: '#FFFFFF',
         fontSize: 20,
         fontWeight: 'bold',
-        textAlign: 'center',
-        marginTop: 8,
     },
     eventHeroType: {
         color: '#FFFFFFE6',
         fontSize: 14,
-        textAlign: 'center',
         marginTop: 4,
     },
     podium: {

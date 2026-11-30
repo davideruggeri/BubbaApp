@@ -19,7 +19,7 @@ export const HomeRecentTournamentsCard: React.FC<HomeRecentTournamentsCardProps>
 }) => {
     return (
         <TouchableOpacity
-            style={[styles.tourCard, { backgroundColor: theme.colors.brandSurface, borderColor: theme.colors.brandBorder }]}
+            style={[styles.tourCard, { backgroundColor: theme.colors.card, borderColor: theme.colors.border }]}
             onPress={onPress}
             activeOpacity={0.7}
         >
@@ -34,7 +34,7 @@ export const HomeRecentTournamentsCard: React.FC<HomeRecentTournamentsCardProps>
                 return (
                     <View
                         key={t.id}
-                        style={[styles.tourEntry, index > 0 && styles.teamRowDivider, { borderTopColor: theme.colors.brandBorder }]}
+                        style={[styles.tourEntry, index > 0 && styles.teamRowDivider, { borderTopColor: theme.colors.border }]}
                     >
                         {medal ? (
                             <Text style={styles.tourMedal}>{medal}</Text>
