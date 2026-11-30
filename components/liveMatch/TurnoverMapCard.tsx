@@ -514,7 +514,7 @@ export const TurnoverMapCard: React.FC<TurnoverMapCardProps> = ({
                                 return (
                                     <ScrollView showsVerticalScrollIndicator={false}>
                                         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-                                            <View style={{ backgroundColor: '#003057', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8 }}>
+                                            <View style={{ backgroundColor: theme.colors.brand, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8 }}>
                                                 <Text style={{ color: '#fff', fontSize: 13, fontWeight: 'bold' }}>
                                                     ✏️ Modifica Errore / Azione
                                                 </Text>

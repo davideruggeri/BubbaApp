@@ -44,7 +44,7 @@ export default function PullRecordingPhase({
 
     return (
         <View style={styles.phaseContainer}>
-            <View style={[styles.statusBanner, { backgroundColor: wePull ? '#003057' : '#C0D725', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }]}>
+            <View style={[styles.statusBanner, { backgroundColor: wePull ? theme.colors.brand : '#C0D725', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }]}>
                 <Text style={[styles.statusTitle, { color: wePull ? '#fff' : '#131E29' }]}>
                     PUNTO {curPt.n} · {wePull ? 'PULL NOSTRO (DIFESA)' : 'PULL LORO (ATTACCO)'}
                 </Text>
@@ -152,7 +152,7 @@ export default function PullRecordingPhase({
                     <Text style={[styles.cardTitle, { color: theme.colors.text, marginBottom: 0 }]}>
                         Tocca dove atterra il Pull
                     </Text>
-                    <Text style={{ fontSize: 11, fontWeight: 'bold', color: wePull ? '#003057' : '#E07A1F' }}>
+                    <Text style={{ fontSize: 11, fontWeight: 'bold', color: wePull ? theme.colors.brandText : '#E07A1F' }}>
                         {wePull ? '🎯 NOSTRO PULL' : '🛡️ PULL AVVERSARIO'}
                     </Text>
                 </View>

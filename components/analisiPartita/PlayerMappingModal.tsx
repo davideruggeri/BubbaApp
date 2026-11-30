@@ -72,7 +72,7 @@ export const PlayerMappingModal: React.FC<PlayerMappingModalProps> = ({
                                             <TouchableOpacity
                                                 style={[
                                                     styles.mappingChip,
-                                                    currentChoice === 'guest' && styles.mappingChipActive
+                                                    currentChoice === 'guest' && [styles.mappingChipActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }]
                                                 ]}
                                                 onPress={() => {
                                                     onUpdateMapping(p.name.toLowerCase(), 'guest');
@@ -90,7 +90,7 @@ export const PlayerMappingModal: React.FC<PlayerMappingModalProps> = ({
                                                         key={m.id}
                                                         style={[
                                                             styles.mappingChip,
-                                                            isSel && styles.mappingChipActive
+                                                            isSel && [styles.mappingChipActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }]
                                                         ]}
                                                         onPress={() => {
                                                             onUpdateMapping(p.name.toLowerCase(), m.id);

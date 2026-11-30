@@ -89,7 +89,7 @@ export default function TournamentDetailScreen() {
                 <View style={{ flexDirection: 'row', gap: 8 }}>
                     {isStaff && (
                         <TouchableOpacity
-                            style={[styles.actionChip, { backgroundColor: '#003057', flex: 1 }]}
+                            style={[styles.actionChip, { backgroundColor: theme.colors.brand, flex: 1 }]}
                             onPress={() => setCreateMatchModalVisible(true)}
                             activeOpacity={0.8}
                         >

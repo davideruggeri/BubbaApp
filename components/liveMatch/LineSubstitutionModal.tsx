@@ -123,7 +123,7 @@ export default function LineSubstitutionModal({
                                         <TouchableOpacity
                                             style={[
                                                 styles.startPtBtn,
-                                                { paddingHorizontal: 20, opacity: lineSel.length === 5 ? 1 : 0.4 }
+                                                { backgroundColor: theme.colors.brand, paddingHorizontal: 20, opacity: lineSel.length === 5 ? 1 : 0.4 }
                                             ]}
                                             disabled={lineSel.length !== 5}
                                             onPress={() => {
@@ -177,14 +177,14 @@ export default function LineSubstitutionModal({
                                 style={[
                                     styles.subReasonCard,
                                     subReason === 'injury'
-                                        ? { borderColor: '#003057', backgroundColor: '#F0F7FF' }
+                                        ? { borderColor: theme.colors.brandBorder, backgroundColor: theme.colors.brandSurface }
                                         : { borderColor: theme.colors.border, backgroundColor: theme.colors.card }
                                 ]}
                                 onPress={() => setSubReason('injury')}
                             >
                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 }}>
                                     <Text style={{ fontSize: 20 }}>🚑</Text>
-                                    <Text style={[styles.subReasonTitle, { color: '#003057' }]}>
+                                    <Text style={[styles.subReasonTitle, { color: theme.colors.brandText }]}>
                                         Da questo momento (per Infortunio)
                                     </Text>
                                 </View>
@@ -199,14 +199,14 @@ export default function LineSubstitutionModal({
                                 style={[
                                     styles.subReasonCard,
                                     subReason === 'error'
-                                        ? { borderColor: '#003057', backgroundColor: '#F0F7FF' }
+                                        ? { borderColor: theme.colors.brandBorder, backgroundColor: theme.colors.brandSurface }
                                         : { borderColor: theme.colors.border, backgroundColor: theme.colors.card }
                                 ]}
                                 onPress={() => setSubReason('error')}
                             >
                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 }}>
                                     <Text style={{ fontSize: 20 }}>✏️</Text>
-                                    <Text style={[styles.subReasonTitle, { color: '#003057' }]}>
+                                    <Text style={[styles.subReasonTitle, { color: theme.colors.brandText }]}>
                                         Da inizio meta (per Errore)
                                     </Text>
                                 </View>
@@ -223,7 +223,7 @@ export default function LineSubstitutionModal({
                                     <Text style={styles.segText}>◂ Modifica Roster</Text>
                                 </TouchableOpacity>
                                 <TouchableOpacity
-                                    style={[styles.startPtBtn, { paddingHorizontal: 20 }]}
+                                    style={[styles.startPtBtn, { backgroundColor: theme.colors.brand, paddingHorizontal: 20 }]}
                                     onPress={() => onApplyLineChange(subReason)}
                                 >
                                     <Text style={styles.startPtText}>Conferma Sostituzione</Text>

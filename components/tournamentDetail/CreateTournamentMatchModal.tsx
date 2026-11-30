@@ -54,9 +54,9 @@ const SegRow = ({ label, options, value, onChange, theme }: {
                             paddingVertical: 10,
                             borderRadius: 9,
                             alignItems: 'center',
-                            backgroundColor: active ? '#003057' : (theme.dark ? '#1E293B' : '#F1F5F9'),
+                            backgroundColor: active ? theme.colors.brand : (theme.dark ? '#1E293B' : '#F1F5F9'),
                             borderWidth: 1.5,
-                            borderColor: active ? '#003057' : theme.colors.border,
+                            borderColor: active ? theme.colors.brandBorder : theme.colors.border,
                         }}
                         onPress={() => onChange(opt.key)}
                         activeOpacity={0.8}
@@ -162,8 +162,8 @@ export const CreateTournamentMatchModal: React.FC<Props> = ({
                                                     key={d}
                                                     style={[
                                                         styles.dayChipBtn,
-                                                        { borderColor: active ? '#003057' : theme.colors.border },
-                                                        active && { backgroundColor: '#003057' },
+                                                        { borderColor: active ? theme.colors.brandBorder : theme.colors.border },
+                                                        active && { backgroundColor: theme.colors.brand },
                                                     ]}
                                                     onPress={() => setDate(d)}
                                                     activeOpacity={0.8}
@@ -251,7 +251,7 @@ export const CreateTournamentMatchModal: React.FC<Props> = ({
                                 <TouchableOpacity
                                     style={{
                                         flex: 2,
-                                        backgroundColor: opponent.trim() ? '#003057' : '#94A3B8',
+                                        backgroundColor: opponent.trim() ? theme.colors.brand : '#94A3B8',
                                         paddingVertical: 12,
                                         borderRadius: 9,
                                         alignItems: 'center',

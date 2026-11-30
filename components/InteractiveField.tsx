@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, Platform, StyleSheet, LayoutChangeEvent } from 'react-native';
 import { isOB } from '../utils/statsEngine';
+import { useTheme } from '../context/ThemeContext';
 import {
     FieldDot,
     FieldTrajectory,
@@ -36,6 +37,7 @@ export default function InteractiveField({
     onDotPress,
     onTrajectoryPress
 }: InteractiveFieldProps) {
+    const { theme } = useTheme();
     const grassRef = useRef<View>(null);
     const modalGrassRef = useRef<View>(null);
     const inlineDomRef = useRef<any>(null);
@@ -169,7 +171,7 @@ export default function InteractiveField({
         >
             <View style={styles.directionHeader}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                    <Text style={styles.directionText}>
+                    <Text style={[styles.directionText, { color: theme.colors.brandText }]}>
                         {flip ? `◀ ${secondEnd}` : `▶ ${secondEnd}`}
                     </Text>
                     <Text style={styles.dimensionBadge}>75 × 25 m (+OB)</Text>
@@ -183,7 +185,7 @@ export default function InteractiveField({
                     )}
                     {enlargeable && (
                         <TouchableOpacity
-                            style={styles.expandButton}
+                            style={[styles.expandButton, { backgroundColor: theme.colors.brand }]}
                             onPress={() => setIsExpanded(true)}
                             activeOpacity={0.7}
                         >

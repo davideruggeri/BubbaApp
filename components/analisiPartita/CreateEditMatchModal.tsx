@@ -139,7 +139,7 @@ export const CreateEditMatchModal: React.FC<CreateEditMatchModalProps> = ({
                         <Text style={[styles.label, { color: theme.colors.text }]}>Tipologia Partita</Text>
                         <View style={styles.segmentContainer}>
                             <TouchableOpacity
-                                style={[styles.segmentBtn, isSingleMatch && styles.segmentBtnActive]}
+                                style={[styles.segmentBtn, isSingleMatch && [styles.segmentBtnActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }]]}
                                 onPress={() => setIsSingleMatch(true)}
                             >
                                 <Text style={[styles.segmentText, isSingleMatch && styles.segmentTextActive]}>
@@ -147,7 +147,7 @@ export const CreateEditMatchModal: React.FC<CreateEditMatchModalProps> = ({
                                 </Text>
                             </TouchableOpacity>
                             <TouchableOpacity
-                                style={[styles.segmentBtn, !isSingleMatch && styles.segmentBtnActive]}
+                                style={[styles.segmentBtn, !isSingleMatch && [styles.segmentBtnActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }]]}
                                 onPress={() => setIsSingleMatch(false)}
                             >
                                 <Text style={[styles.segmentText, !isSingleMatch && styles.segmentTextActive]}>
@@ -205,12 +205,12 @@ export const CreateEditMatchModal: React.FC<CreateEditMatchModalProps> = ({
                                     if (!days.length) return null;
                                     const isMultiDay = days.length > 1;
                                     return (
-                                        <View style={{ marginTop: 10, padding: 12, borderRadius: 8, backgroundColor: '#F0F7FF', borderWidth: 1, borderColor: '#BAE6FD' }}>
+                                        <View style={{ marginTop: 10, padding: 12, borderRadius: 8, backgroundColor: theme.colors.brandSurface, borderWidth: 1, borderColor: theme.dark ? theme.colors.brandBorder : '#BAE6FD' }}>
                                             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6, flexWrap: 'wrap', gap: 4 }}>
-                                                <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#003057' }}>
+                                                <Text style={{ fontSize: 13, fontWeight: 'bold', color: theme.colors.brandText }}>
                                                     📅 Data Partita dal Torneo
                                                 </Text>
-                                                <Text style={{ fontSize: 11, color: '#555' }}>
+                                                <Text style={{ fontSize: 11, color: theme.colors.textSecondary }}>
                                                     {formatDate(selectedEvent.date)}{selectedEvent.endDate && selectedEvent.endDate !== selectedEvent.date ? ` – ${formatDate(selectedEvent.endDate)}` : ''}
                                                 </Text>
                                             </View>
@@ -230,8 +230,8 @@ export const CreateEditMatchModal: React.FC<CreateEditMatchModalProps> = ({
                                                                 paddingVertical: 7,
                                                                 borderRadius: 8,
                                                                 borderWidth: 2,
-                                                                borderColor: isDaySelected ? '#003057' : '#CBD5E1',
-                                                                backgroundColor: isDaySelected ? '#003057' : '#fff',
+                                                                borderColor: isDaySelected ? theme.colors.brandBorder : '#CBD5E1',
+                                                                backgroundColor: isDaySelected ? theme.colors.brand : '#fff',
                                                                 alignItems: 'center',
                                                                 minWidth: 95
                                                             }}
@@ -272,7 +272,7 @@ export const CreateEditMatchModal: React.FC<CreateEditMatchModalProps> = ({
                         <Text style={[styles.label, { color: theme.colors.text }]}>Chi effettua il primo Pull?</Text>
                         <View style={styles.segmentContainer}>
                             <TouchableOpacity
-                                style={[styles.segmentBtn, pullFirst === 'us' && styles.segmentBtnActive]}
+                                style={[styles.segmentBtn, pullFirst === 'us' && [styles.segmentBtnActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }]]}
                                 onPress={() => setPullFirst('us')}
                             >
                                 <Text style={[styles.segmentText, pullFirst === 'us' && styles.segmentTextActive]}>
@@ -280,7 +280,7 @@ export const CreateEditMatchModal: React.FC<CreateEditMatchModalProps> = ({
                                 </Text>
                             </TouchableOpacity>
                             <TouchableOpacity
-                                style={[styles.segmentBtn, pullFirst === 'them' && styles.segmentBtnActive]}
+                                style={[styles.segmentBtn, pullFirst === 'them' && [styles.segmentBtnActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }]]}
                                 onPress={() => setPullFirst('them')}
                             >
                                 <Text style={[styles.segmentText, pullFirst === 'them' && styles.segmentTextActive]}>
@@ -314,7 +314,7 @@ export const CreateEditMatchModal: React.FC<CreateEditMatchModalProps> = ({
                         <Text style={[styles.label, { color: theme.colors.text }]}>Direzione nostro attacco (Punto 1)</Text>
                         <View style={styles.segmentContainer}>
                             <TouchableOpacity
-                                style={[styles.segmentBtn, dir0 === 'R' && styles.segmentBtnActive]}
+                                style={[styles.segmentBtn, dir0 === 'R' && [styles.segmentBtnActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }]]}
                                 onPress={() => setDir0('R')}
                             >
                                 <Text style={[styles.segmentText, dir0 === 'R' && styles.segmentTextActive]}>
@@ -322,7 +322,7 @@ export const CreateEditMatchModal: React.FC<CreateEditMatchModalProps> = ({
                                 </Text>
                             </TouchableOpacity>
                             <TouchableOpacity
-                                style={[styles.segmentBtn, dir0 === 'L' && styles.segmentBtnActive]}
+                                style={[styles.segmentBtn, dir0 === 'L' && [styles.segmentBtnActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }]]}
                                 onPress={() => setDir0('L')}
                             >
                                 <Text style={[styles.segmentText, dir0 === 'L' && styles.segmentTextActive]}>
@@ -335,7 +335,7 @@ export const CreateEditMatchModal: React.FC<CreateEditMatchModalProps> = ({
                         <Text style={[styles.label, { color: theme.colors.text }]}>Superficie</Text>
                         <View style={styles.segmentContainer}>
                             <TouchableOpacity
-                                style={[styles.segmentBtn, surface === 'sabbia' && styles.segmentBtnActive]}
+                                style={[styles.segmentBtn, surface === 'sabbia' && [styles.segmentBtnActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }]]}
                                 onPress={() => setSurface('sabbia')}
                             >
                                 <Text style={[styles.segmentText, surface === 'sabbia' && styles.segmentTextActive]}>
@@ -343,7 +343,7 @@ export const CreateEditMatchModal: React.FC<CreateEditMatchModalProps> = ({
                                 </Text>
                             </TouchableOpacity>
                             <TouchableOpacity
-                                style={[styles.segmentBtn, surface === 'erba' && styles.segmentBtnActive]}
+                                style={[styles.segmentBtn, surface === 'erba' && [styles.segmentBtnActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }]]}
                                 onPress={() => setSurface('erba')}
                             >
                                 <Text style={[styles.segmentText, surface === 'erba' && styles.segmentTextActive]}>

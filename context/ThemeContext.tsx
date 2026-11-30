@@ -28,6 +28,11 @@ export type Theme = {
         social: string;
         other: string;
         birthday: string;
+        // Colori di marca (blu del logo): in tema scuro versioni piu' chiare, leggibili su sfondi scuri
+        brand: string;       // sfondi di pulsanti e banner con testo bianco
+        brandText: string;   // testo e icone blu su sfondi del tema
+        brandBorder: string; // bordi di selezione
+        brandSurface: string; // riquadri selezionati o informativi
     };
 };
 
@@ -54,6 +59,10 @@ export const LightTheme: Theme = {
         social: '#388e3c',
         other: '#616161',
         birthday: '#e91e63',
+        brand: '#003057',
+        brandText: '#003057',
+        brandBorder: '#003057',
+        brandSurface: '#F0F7FF',
     },
 };
 
@@ -80,6 +89,10 @@ export const DarkTheme: Theme = {
         social: '#81c784', // Light Green
         other: '#9e9e9e', // Light Grey
         birthday: '#f06292', // Light Pink
+        brand: '#1D4ED8',
+        brandText: '#60A5FA',
+        brandBorder: '#38BDF8',
+        brandSurface: '#1E3A5F',
     },
 };
 

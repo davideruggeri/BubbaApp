@@ -395,7 +395,7 @@ export default function LiveMatchScreen() {
                                         showAlert('Errore', err?.message || 'Impossibile aggiornare il nome.');
                                     }
                                 }}
-                                style={{ flex: 2, paddingVertical: 11, borderRadius: 8, backgroundColor: '#003057', alignItems: 'center' }}
+                                style={{ flex: 2, paddingVertical: 11, borderRadius: 8, backgroundColor: theme.colors.brand, alignItems: 'center' }}
                             >
                                 <Text style={{ fontWeight: '800', color: '#fff' }}>Salva</Text>
                             </TouchableOpacity>

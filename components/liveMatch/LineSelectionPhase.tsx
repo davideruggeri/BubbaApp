@@ -256,7 +256,7 @@ export default function LineSelectionPhase({
                             style={[
                                 styles.startPtBtn,
                                 isMobile && styles.startPtBtnMobile,
-                                { opacity: lineSel.length === 5 && isGenderRatioOk ? 1 : 0.4 }
+                                { backgroundColor: theme.colors.brand, opacity: lineSel.length === 5 && isGenderRatioOk ? 1 : 0.4 }
                             ]}
                             disabled={lineSel.length !== 5 || !isGenderRatioOk}
                             onPress={() => onStartPoint(lineSel.slice(), startOffense)}

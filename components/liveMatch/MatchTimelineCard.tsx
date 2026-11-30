@@ -220,7 +220,7 @@ export default function MatchTimelineCard({
                 <TouchableOpacity
                     style={[
                         styles.filterPill,
-                        filter === 'all' && styles.filterPillActive,
+                        filter === 'all' && [styles.filterPillActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }],
                         { borderColor: theme.colors.border }
                     ]}
                     onPress={() => setFilter('all')}
@@ -233,7 +233,7 @@ export default function MatchTimelineCard({
                 <TouchableOpacity
                     style={[
                         styles.filterPill,
-                        filter === 'breaks' && styles.filterPillActive,
+                        filter === 'breaks' && [styles.filterPillActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }],
                         { borderColor: theme.colors.border }
                     ]}
                     onPress={() => setFilter('breaks')}
@@ -246,7 +246,7 @@ export default function MatchTimelineCard({
                 <TouchableOpacity
                     style={[
                         styles.filterPill,
-                        filter === 'turnovers' && styles.filterPillActive,
+                        filter === 'turnovers' && [styles.filterPillActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }],
                         { borderColor: theme.colors.border }
                     ]}
                     onPress={() => setFilter('turnovers')}
@@ -259,7 +259,7 @@ export default function MatchTimelineCard({
                 <TouchableOpacity
                     style={[
                         styles.filterPill,
-                        filter === 'defenses' && styles.filterPillActive,
+                        filter === 'defenses' && [styles.filterPillActive, { backgroundColor: theme.colors.brand, borderColor: theme.colors.brandBorder }],
                         { borderColor: theme.colors.border }
                     ]}
                     onPress={() => setFilter('defenses')}
@@ -624,7 +624,7 @@ export default function MatchTimelineCard({
 
                                                         {attackPhases.length > 0 && (
                                                             <TouchableOpacity
-                                                                style={{ paddingVertical: 9, borderRadius: 8, backgroundColor: hasAnySeq ? '#003057' : '#94A3B8', alignItems: 'center', marginTop: 4 }}
+                                                                style={{ paddingVertical: 9, borderRadius: 8, backgroundColor: hasAnySeq ? theme.colors.brand : '#94A3B8', alignItems: 'center', marginTop: 4 }}
                                                                 disabled={!hasAnySeq || savingTouches}
                                                                 onPress={async () => {
                                                                     if (!onInsertTouchPhases) return;

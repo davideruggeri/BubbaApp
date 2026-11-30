@@ -412,7 +412,7 @@ export default function MatchRosterModal({
 
                             <View style={{ flexDirection: 'row', justifyContent: 'flex-end', marginTop: 14 }}>
                                 <TouchableOpacity
-                                    style={[styles.startPtBtn, { paddingHorizontal: 24 }]}
+                                    style={[styles.startPtBtn, { backgroundColor: theme.colors.brand, paddingHorizontal: 24 }]}
                                     onPress={onClose}
                                 >
                                     <Text style={styles.startPtText}>Fatto</Text>
