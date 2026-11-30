@@ -199,10 +199,9 @@ service cloud.firestore {
       allow write: if isStaff();
     }
 
-    // Schemi tattici - autenticati leggono e scrivono
+    // Schemi tattici (funzione ancora in sviluppo, nascosta nel menu) - solo admin
     match /tactical_schemes/{docId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
+      allow read, write: if isAdmin();
     }
 
     // Comunicazioni - tutti leggono; solo staff scrive
@@ -217,9 +216,10 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Default catch-all: solo lettura per autenticati, nessuna scrittura non coperta sopra
-    match /{document=**} {
-      allow read: if isAuthenticated();
+    // Default catch-all: solo lettura per autenticati, nessuna scrittura non coperta sopra.
+    // Le regole si sommano: gli schemi tattici vanno esclusi qui, altrimenti la lettura resterebbe aperta.
+    match /{collection}/{document=**} {
+      allow read: if isAuthenticated() && collection != 'tactical_schemes';
       allow write: if false;
     }
   }

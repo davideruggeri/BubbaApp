@@ -32,6 +32,10 @@ export const subscribeToTacticalSchemes = (callback: (schemes: TacticalScheme[])
     return onSnapshot(q, (snapshot) => {
         const schemes = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as TacticalScheme));
         callback(schemes);
+    }, (error) => {
+        // Le regole limitano gli schemi tattici agli admin: per gli altri la lista resta vuota
+        console.error("Error reading tactical schemes:", error);
+        callback([]);
     });
 };
 
