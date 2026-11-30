@@ -65,6 +65,13 @@ describe('users: profili e ruoli', () => {
                 await assertFails(updateDoc(user(uid, `users/${uid}`), { [field]: value }));
             });
         }
+        it('può segnare il proprio ruolo come letto (roleSeen)', async () => {
+            await assertSucceeds(updateDoc(user('staff', 'users/staff'), { roleSeen: 'staff' }));
+            await assertSucceeds(updateDoc(user('bubba', 'users/bubba'), { roleSeen: 'Bubba' }));
+        });
+        it('non può segnare come letto il ruolo di un altro utente', async () => {
+            await assertFails(updateDoc(user('bubba', 'users/staff'), { roleSeen: 'staff' }));
+        });
         it('non può modificare il profilo di un altro utente', async () => {
             await assertFails(updateDoc(user('bubba', 'users/staff'), { nickname: 'x' }));
         });

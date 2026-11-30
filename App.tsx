@@ -35,6 +35,7 @@ import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { EasterEggProvider } from './context/EasterEggContext';
 import { SeasonProvider } from './context/SeasonContext';
 import GlobalEffects from './components/GlobalEffects';
+import RoleNoticeModal from './components/RoleNoticeModal';
 import FallingSnow from './components/FallingSnow';
 import GlobalAlertModal from './components/GlobalAlertModal';
 import { isChristmasPeriod } from './utils/date';
@@ -255,6 +256,7 @@ function AppContent() {
       <GlobalEffects />
       <RootNavigator />
       <GlobalAlertModal />
+      <RoleNoticeModal />
     </View>
   );
 }

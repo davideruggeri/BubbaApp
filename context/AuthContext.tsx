@@ -20,6 +20,7 @@ export type UserProfile = {
     role: GlobalRole;
     theme?: 'light' | 'dark';
     memberId?: string;
+    roleSeen?: string; // ultimo ruolo di cui la persona è stata avvisata (vedi RoleNoticeModal)
 } | null;
 
 type AuthContextType = {

@@ -22,4 +22,5 @@ export const mapUserProfile = (
     role: resolveGlobalRole(data),
     theme: data.theme || 'light',
     memberId: data.memberId || undefined,
+    roleSeen: data.roleSeen || undefined,
 });

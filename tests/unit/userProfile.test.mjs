@@ -24,6 +24,7 @@ function legacyProfile(uid, email, data) {
         role: legacyRole(data),
         theme: data.theme || 'light',
         memberId: data.memberId || undefined,
+        roleSeen: data.roleSeen || undefined,
     };
 }
 
@@ -69,6 +70,11 @@ describe('mapUserProfile', () => {
         assert.equal(profile.theme, 'light');
         assert.equal(profile.role, null);
         assert.equal(profile.memberId, undefined);
+    });
+
+    it('roleSeen viene riportato nel profilo', () => {
+        assert.equal(mapUserProfile('u6', 'e@example.com', { roleSeen: 'staff' }).roleSeen, 'staff');
+        assert.equal(mapUserProfile('u6', 'e@example.com', {}).roleSeen, undefined);
     });
 
     it('email nulla diventa stringa vuota', () => {
