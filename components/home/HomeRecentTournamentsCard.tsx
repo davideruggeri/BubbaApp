@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { HallOfFameEntry } from '../../services/firestore';
 import { homeStyles as styles } from './homeStyles';
 import { medalFor } from './medals';
+import { SectionRibbon } from './SectionRibbon';
 
 interface HomeRecentTournamentsCardProps {
     recentTournaments: HallOfFameEntry[];
@@ -18,23 +19,21 @@ export const HomeRecentTournamentsCard: React.FC<HomeRecentTournamentsCardProps>
     onFindEgg,
 }) => {
     return (
-        <TouchableOpacity
-            style={[styles.tourCard, { backgroundColor: theme.colors.brandSurface, borderColor: theme.colors.brandBorder }]}
-            onPress={onPress}
-            activeOpacity={0.7}
-        >
-            <View style={styles.teamHeader}>
-                <TouchableOpacity activeOpacity={1} onPress={onFindEgg}>
-                    <Text style={[styles.teamTitle, { color: theme.colors.brandText }]}>🏅 Ultimi tornei</Text>
-                </TouchableOpacity>
-            </View>
+        <TouchableOpacity style={styles.flatSection} onPress={onPress} activeOpacity={0.7}>
+            <SectionRibbon
+                label="🏅 Ultimi tornei"
+                color={theme.colors.brand}
+                textColor="#FFFFFF"
+                lineColor={theme.colors.border}
+                onPress={onFindEgg}
+            />
             {recentTournaments.map((t, index) => {
                 const place = parseInt(t.placement.trim(), 10);
                 const medal = Number.isNaN(place) ? null : medalFor(place);
                 return (
                     <View
                         key={t.id}
-                        style={[styles.tourEntry, index > 0 && styles.teamRowDivider, { borderTopColor: theme.colors.brandBorder }]}
+                        style={[styles.tourEntry, index > 0 && styles.teamRowDivider, { borderTopColor: theme.colors.border }]}
                     >
                         {medal ? (
                             <Text style={styles.tourMedal}>{medal}</Text>

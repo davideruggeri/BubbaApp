@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { Member } from '../../services/firestore';
 import { homeStyles as styles } from './homeStyles';
 import { medalFor } from './medals';
+import { SectionRibbon } from './SectionRibbon';
 
 interface HomeLeagueCardProps {
     title: string;
@@ -18,27 +19,23 @@ export const HomeLeagueCard: React.FC<HomeLeagueCardProps> = ({
     onPress,
 }) => {
     return (
-        <TouchableOpacity
-            style={[styles.teamCard, { backgroundColor: theme.colors.card, borderColor: theme.colors.border }]}
-            onPress={onPress}
-            activeOpacity={0.7}
-        >
-            <View style={styles.teamHeader}>
-                <Text style={[styles.teamTitle, styles.teamTitleCenter, { color: theme.colors.brandText }]}>{title}</Text>
-            </View>
+        <TouchableOpacity style={styles.flatSection} onPress={onPress} activeOpacity={0.7}>
+            <SectionRibbon
+                label={title}
+                color={theme.colors.success}
+                textColor="#1A1A1A"
+                lineColor={theme.colors.border}
+            />
             {standings.map(({ member, points }, index) => {
                 const medal = medalFor(index + 1);
                 return (
-                    <View
-                        key={member.id}
-                        style={[styles.teamRow, index > 0 && styles.teamRowDivider, { borderTopColor: theme.colors.border }]}
-                    >
+                    <View key={member.id} style={styles.leagueRow}>
                         {medal ? (
                             <Text style={styles.teamRank}>{medal}</Text>
                         ) : (
                             <Text style={[styles.teamRankNumber, { color: theme.colors.textSecondary }]}>{index + 1}</Text>
                         )}
-                        <Text style={[styles.teamName, { color: theme.colors.text }]} numberOfLines={1}>
+                        <Text style={[styles.leagueName, { color: theme.colors.text }]} numberOfLines={1}>
                             {member.nickname ? member.nickname : `${member.firstName} ${member.lastName}`}
                             {member.jerseyNumber ? (
                                 <Text style={{ color: theme.colors.textSecondary, fontWeight: 'normal' }}>

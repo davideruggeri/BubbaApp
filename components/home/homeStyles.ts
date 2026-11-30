@@ -115,12 +115,40 @@ export const homeStyles = StyleSheet.create({
         fontSize: 13,
     },
     // Stile squadra: schede tonde con bordo marcato, blocco evento pieno, podio
-    teamCard: {
+    // Sezioni senza scheda: contenuto direttamente sul fondo, titolo a nastro
+    flatSection: {
         width: '100%',
-        borderRadius: 20,
-        borderWidth: 1.5,
-        padding: 16,
-        marginBottom: 16,
+        marginBottom: 28,
+    },
+    ribbonRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+        marginBottom: 12,
+    },
+    ribbonLine: {
+        flex: 1,
+        height: 1,
+        overflow: 'hidden',
+    },
+    ribbonDash: {
+        height: 2,
+        borderWidth: 1,
+        borderStyle: 'dashed',
+    },
+    ribbonPill: {
+        borderRadius: 999,
+        paddingHorizontal: 16,
+        paddingVertical: 4,
+    },
+    ribbonText: {
+        fontSize: 14,
+        fontWeight: 'bold',
+    },
+    seasonLine: {
+        fontSize: 14,
+        textAlign: 'center',
+        marginBottom: 12,
     },
     teamTitle: {
         fontSize: 16,
@@ -134,14 +162,7 @@ export const homeStyles = StyleSheet.create({
         fontSize: 14,
         marginTop: 4,
     },
-    // Ultimi tornei: scheda in evidenza, voci centrate
-    tourCard: {
-        width: '100%',
-        borderRadius: 24,
-        borderWidth: 2,
-        padding: 20,
-        marginBottom: 16,
-    },
+    // Ultimi tornei: voci centrate con medaglia grande
     tourEntry: {
         alignItems: 'center',
         paddingVertical: 12,
@@ -178,6 +199,18 @@ export const homeStyles = StyleSheet.create({
     teamRowDivider: {
         borderTopWidth: StyleSheet.hairlineWidth,
     },
+    leagueRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingVertical: 4,
+        gap: 12,
+    },
+    leagueName: {
+        flexShrink: 1,
+        fontSize: 16,
+        fontWeight: 'bold',
+    },
     teamRank: {
         width: 32,
         fontSize: 24,
@@ -202,43 +235,22 @@ export const homeStyles = StyleSheet.create({
         fontSize: 14,
         fontVariant: ['tabular-nums'],
     },
-    eventHero: {
-        width: '100%',
-        borderRadius: 24,
-        padding: 20,
-        marginBottom: 16,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 16,
-    },
-    eventHeroDate: {
-        minWidth: 72,
-        alignItems: 'center',
-    },
-    eventHeroDay: {
-        color: '#FFFFFF',
-        fontSize: 44,
-        lineHeight: 48,
+    eventBigDate: {
+        fontSize: 52,
+        lineHeight: 56,
         fontWeight: 'bold',
+        textAlign: 'center',
         fontVariant: ['tabular-nums'],
     },
-    eventHeroMonth: {
-        color: '#FFFFFF',
-        fontSize: 14,
-    },
-    eventHeroLabel: {
-        color: '#FFFFFFCC',
-        fontSize: 12,
-    },
-    eventHeroTitle: {
-        color: '#FFFFFF',
+    eventBigTitle: {
         fontSize: 20,
         fontWeight: 'bold',
+        textAlign: 'center',
         marginTop: 4,
     },
-    eventHeroType: {
-        color: '#FFFFFFE6',
+    eventBigType: {
         fontSize: 14,
+        textAlign: 'center',
         marginTop: 4,
     },
     podium: {

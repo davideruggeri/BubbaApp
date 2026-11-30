@@ -1,7 +1,8 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { Text, TouchableOpacity } from 'react-native';
 import { Event } from '../../services/firestore';
 import { homeStyles as styles } from './homeStyles';
+import { SectionRibbon } from './SectionRibbon';
 
 interface HomeNextEventCardProps {
     nextEvent: Event;
@@ -54,24 +55,21 @@ export const HomeNextEventCard: React.FC<HomeNextEventCardProps> = ({
     const meta = end ? `${type} · fino al ${end.day} ${end.month}` : type;
 
     return (
-        <TouchableOpacity
-            style={[styles.eventHero, { backgroundColor: theme.colors.brand }]}
-            onPress={onPress}
-            activeOpacity={0.85}
-        >
+        <TouchableOpacity style={styles.flatSection} onPress={onPress} activeOpacity={0.7}>
+            <SectionRibbon
+                label="📅 Prossimo evento"
+                color={theme.colors.brand}
+                textColor="#FFFFFF"
+                lineColor={theme.colors.border}
+                onPress={onFindEgg}
+            />
             {start && (
-                <View style={styles.eventHeroDate}>
-                    <Text style={styles.eventHeroDay}>{start.day}</Text>
-                    <Text style={styles.eventHeroMonth}>{start.month}</Text>
-                </View>
+                <Text style={[styles.eventBigDate, { color: theme.colors.brandText }]}>
+                    {start.day} {start.month}
+                </Text>
             )}
-            <View style={{ flex: 1 }}>
-                <TouchableOpacity activeOpacity={1} onPress={onFindEgg}>
-                    <Text style={styles.eventHeroLabel}>📅 Prossimo evento</Text>
-                </TouchableOpacity>
-                <Text style={styles.eventHeroTitle}>{nextEvent.title}</Text>
-                <Text style={styles.eventHeroType}>{meta}</Text>
-            </View>
+            <Text style={[styles.eventBigTitle, { color: theme.colors.text }]}>{nextEvent.title}</Text>
+            <Text style={[styles.eventBigType, { color: theme.colors.textSecondary }]}>{meta}</Text>
         </TouchableOpacity>
     );
 };
