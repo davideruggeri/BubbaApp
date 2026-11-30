@@ -3,7 +3,6 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { Member, RankedItem } from '../../services/firestore';
 import { homeStyles as styles } from './homeStyles';
 import { medalFor } from './medals';
-import { SectionRibbon } from './SectionRibbon';
 
 interface HomeTopAttendanceCardProps {
     topMembers: RankedItem<Member>[];
@@ -31,15 +30,17 @@ export const HomeTopAttendanceCard: React.FC<HomeTopAttendanceCardProps> = ({
     const order = (hasTies ? [0, 1, 2] : [1, 0, 2]).filter(i => i < top.length);
 
     return (
-        <TouchableOpacity style={styles.flatSection} onPress={onPress} activeOpacity={0.7}>
-            <SectionRibbon
-                label="🏆 Top 3 presenze"
-                color={theme.colors.warning}
-                textColor="#1A1A1A"
-                lineColor={theme.colors.border}
-                onPress={onFindEgg}
-            />
-            <Text style={[styles.seasonLine, { color: theme.colors.textSecondary }]}>{stagioneCorrente}</Text>
+        <TouchableOpacity
+            style={[styles.teamCard, { backgroundColor: theme.colors.card, borderColor: theme.colors.border }]}
+            onPress={onPress}
+            activeOpacity={0.7}
+        >
+            <View style={styles.teamHeader}>
+                <TouchableOpacity activeOpacity={1} onPress={onFindEgg}>
+                    <Text style={[styles.teamTitle, { color: theme.colors.brandText }]}>🏆 Top 3 presenze</Text>
+                </TouchableOpacity>
+                <Text style={[styles.teamMeta, { color: theme.colors.textSecondary }]}>{stagioneCorrente}</Text>
+            </View>
             <View style={styles.podium}>
                 {order.map(i => {
                     const item = top[i];
@@ -58,7 +59,7 @@ export const HomeTopAttendanceCard: React.FC<HomeTopAttendanceCardProps> = ({
                                     styles.podiumBase,
                                     {
                                         height: BASE_HEIGHT[level],
-                                        backgroundColor: level === 0 ? theme.colors.warning : theme.colors.border,
+                                        backgroundColor: level === 0 ? theme.colors.brandSurface : theme.colors.border,
                                     },
                                 ]}
                             />
