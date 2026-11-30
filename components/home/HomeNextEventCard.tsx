@@ -59,19 +59,17 @@ export const HomeNextEventCard: React.FC<HomeNextEventCardProps> = ({
             onPress={onPress}
             activeOpacity={0.85}
         >
+            <TouchableOpacity activeOpacity={1} onPress={onFindEgg}>
+                <Text style={styles.eventHeroLabel}>📅 Prossimo evento</Text>
+            </TouchableOpacity>
             {start && (
                 <View style={styles.eventHeroDate}>
                     <Text style={styles.eventHeroDay}>{start.day}</Text>
                     <Text style={styles.eventHeroMonth}>{start.month}</Text>
                 </View>
             )}
-            <View style={{ flex: 1 }}>
-                <TouchableOpacity activeOpacity={1} onPress={onFindEgg}>
-                    <Text style={styles.eventHeroLabel}>📅 Prossimo evento</Text>
-                </TouchableOpacity>
-                <Text style={styles.eventHeroTitle}>{nextEvent.title}</Text>
-                <Text style={styles.eventHeroType}>{meta}</Text>
-            </View>
+            <Text style={styles.eventHeroTitle}>{nextEvent.title}</Text>
+            <Text style={styles.eventHeroType}>{meta}</Text>
         </TouchableOpacity>
     );
 };

@@ -207,13 +207,11 @@ export const homeStyles = StyleSheet.create({
         borderRadius: 24,
         padding: 20,
         marginBottom: 16,
-        flexDirection: 'row',
         alignItems: 'center',
-        gap: 16,
     },
     eventHeroDate: {
-        minWidth: 72,
         alignItems: 'center',
+        marginTop: 8,
     },
     eventHeroDay: {
         color: '#FFFFFF',
@@ -229,16 +227,19 @@ export const homeStyles = StyleSheet.create({
     eventHeroLabel: {
         color: '#FFFFFFCC',
         fontSize: 12,
+        textAlign: 'center',
     },
     eventHeroTitle: {
         color: '#FFFFFF',
         fontSize: 20,
         fontWeight: 'bold',
-        marginTop: 4,
+        textAlign: 'center',
+        marginTop: 8,
     },
     eventHeroType: {
         color: '#FFFFFFE6',
         fontSize: 14,
+        textAlign: 'center',
         marginTop: 4,
     },
     podium: {
