@@ -24,7 +24,7 @@ export const HomeLeagueCard: React.FC<HomeLeagueCardProps> = ({
             activeOpacity={0.7}
         >
             <View style={styles.teamHeader}>
-                <Text style={[styles.teamTitle, { color: theme.colors.brandText }]}>{title}</Text>
+                <Text style={[styles.teamTitle, styles.teamTitleCenter, { color: theme.colors.brandText }]}>{title}</Text>
             </View>
             {standings.map(({ member, points }, index) => {
                 const medal = medalFor(index + 1);

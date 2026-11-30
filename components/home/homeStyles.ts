@@ -127,13 +127,47 @@ export const homeStyles = StyleSheet.create({
         fontWeight: 'bold',
     },
     teamHeader: {
-        flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
         marginBottom: 12,
     },
     teamMeta: {
         fontSize: 14,
+        marginTop: 4,
+    },
+    // Ultimi tornei: scheda in evidenza, voci centrate
+    tourCard: {
+        width: '100%',
+        borderRadius: 24,
+        borderWidth: 2,
+        padding: 20,
+        marginBottom: 16,
+    },
+    tourEntry: {
+        alignItems: 'center',
+        paddingVertical: 12,
+    },
+    tourMedal: {
+        fontSize: 40,
+        lineHeight: 48,
+    },
+    tourPlace: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        lineHeight: 48,
+    },
+    tourTitle: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        textAlign: 'center',
+        marginTop: 4,
+    },
+    tourAwards: {
+        fontSize: 14,
+        textAlign: 'center',
+        marginTop: 4,
+    },
+    teamTitleCenter: {
+        textAlign: 'center',
     },
     teamRow: {
         flexDirection: 'row',

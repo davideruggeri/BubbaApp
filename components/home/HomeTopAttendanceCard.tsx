@@ -23,8 +23,11 @@ export const HomeTopAttendanceCard: React.FC<HomeTopAttendanceCardProps> = ({
     onFindEgg,
 }) => {
     const top = topMembers.slice(0, 3);
-    // Ordine del podio: secondo, primo, terzo
-    const order = [1, 0, 2].filter(i => i < top.length);
+    // Livello del gradino per posizione in classifica: i pari merito stanno alla stessa altezza
+    const levels = Array.from(new Set(top.map(m => m.rank))).sort((a, b) => a - b);
+    const hasTies = levels.length < top.length;
+    // Senza pari merito: secondo, primo, terzo. Con pari merito: in ordine, cosi' restano vicini
+    const order = (hasTies ? [0, 1, 2] : [1, 0, 2]).filter(i => i < top.length);
 
     return (
         <TouchableOpacity
@@ -41,9 +44,10 @@ export const HomeTopAttendanceCard: React.FC<HomeTopAttendanceCardProps> = ({
             <View style={styles.podium}>
                 {order.map(i => {
                     const item = top[i];
+                    const level = levels.indexOf(item.rank);
                     return (
                         <View key={item.id} style={styles.podiumCol}>
-                            <Text style={styles.podiumMedal}>{medalFor(i + 1)}</Text>
+                            <Text style={styles.podiumMedal}>{medalFor(level + 1)}</Text>
                             <Text style={[styles.podiumName, { color: theme.colors.text }]} numberOfLines={1}>
                                 {item.nickname ? item.nickname : item.firstName}
                             </Text>
@@ -54,8 +58,8 @@ export const HomeTopAttendanceCard: React.FC<HomeTopAttendanceCardProps> = ({
                                 style={[
                                     styles.podiumBase,
                                     {
-                                        height: BASE_HEIGHT[i],
-                                        backgroundColor: i === 0 ? theme.colors.brandSurface : theme.colors.border,
+                                        height: BASE_HEIGHT[level],
+                                        backgroundColor: level === 0 ? theme.colors.brandSurface : theme.colors.border,
                                     },
                                 ]}
                             />

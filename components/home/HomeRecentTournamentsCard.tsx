@@ -19,7 +19,7 @@ export const HomeRecentTournamentsCard: React.FC<HomeRecentTournamentsCardProps>
 }) => {
     return (
         <TouchableOpacity
-            style={[styles.teamCard, { backgroundColor: theme.colors.card, borderColor: theme.colors.border }]}
+            style={[styles.tourCard, { backgroundColor: theme.colors.brandSurface, borderColor: theme.colors.brandBorder }]}
             onPress={onPress}
             activeOpacity={0.7}
         >
@@ -34,23 +34,19 @@ export const HomeRecentTournamentsCard: React.FC<HomeRecentTournamentsCardProps>
                 return (
                     <View
                         key={t.id}
-                        style={[styles.teamRow, index > 0 && styles.teamRowDivider, { borderTopColor: theme.colors.border }]}
+                        style={[styles.tourEntry, index > 0 && styles.teamRowDivider, { borderTopColor: theme.colors.brandBorder }]}
                     >
                         {medal ? (
-                            <Text style={styles.teamRank}>{medal}</Text>
+                            <Text style={styles.tourMedal}>{medal}</Text>
                         ) : (
-                            <Text style={[styles.teamRankNumber, { color: theme.colors.textSecondary }]}>
-                                {t.placement}
+                            <Text style={[styles.tourPlace, { color: theme.colors.brandText }]}>{t.placement}</Text>
+                        )}
+                        <Text style={[styles.tourTitle, { color: theme.colors.text }]}>{t.title}</Text>
+                        {t.awards && t.awards.length > 0 && (
+                            <Text style={[styles.tourAwards, { color: theme.colors.textSecondary }]}>
+                                {t.awards.join(', ')}
                             </Text>
                         )}
-                        <View style={{ flex: 1 }}>
-                            <Text style={[styles.teamName, { color: theme.colors.text }]}>{t.title}</Text>
-                            {t.awards && t.awards.length > 0 && (
-                                <Text style={[styles.teamSub, { color: theme.colors.textSecondary }]}>
-                                    {t.awards.join(', ')}
-                                </Text>
-                            )}
-                        </View>
                     </View>
                 );
             })}
