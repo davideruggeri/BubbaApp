@@ -47,6 +47,7 @@
     "@types/react": "~19.2.10",
     "@types/react-leaflet": "^2.8.3",
     "baseline-browser-mapping": "^2.9.19",
+    "playwright": "^1.65.1",
     "typescript": "~5.9.2"
   },
   "private": true
