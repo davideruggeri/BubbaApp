@@ -41,12 +41,14 @@ export const HomeRecentTournamentsCard: React.FC<HomeRecentTournamentsCardProps>
                         ) : (
                             <Text style={[styles.tourPlace, { color: theme.colors.brandText }]}>{t.placement}</Text>
                         )}
-                        <Text style={[styles.tourTitle, { color: theme.colors.text }]}>{t.title}</Text>
-                        {t.awards && t.awards.length > 0 && (
-                            <Text style={[styles.tourAwards, { color: theme.colors.textSecondary }]}>
-                                {t.awards.join(', ')}
-                            </Text>
-                        )}
+                        <View style={styles.tourInfo}>
+                            <Text style={[styles.tourTitle, { color: theme.colors.text }]}>{t.title}</Text>
+                            {t.awards && t.awards.length > 0 && (
+                                <Text style={[styles.tourAwards, { color: theme.colors.textSecondary }]}>
+                                    {t.awards.join(', ')}
+                                </Text>
+                            )}
+                        </View>
                     </View>
                 );
             })}

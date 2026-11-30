@@ -143,27 +143,33 @@ export const homeStyles = StyleSheet.create({
         marginBottom: 16,
     },
     tourEntry: {
+        flexDirection: 'row',
         alignItems: 'center',
+        gap: 16,
         paddingVertical: 12,
     },
     tourMedal: {
-        fontSize: 40,
-        lineHeight: 48,
+        width: 48,
+        fontSize: 36,
+        lineHeight: 44,
+        textAlign: 'center',
     },
     tourPlace: {
+        width: 48,
         fontSize: 24,
         fontWeight: 'bold',
-        lineHeight: 48,
+        lineHeight: 44,
+        textAlign: 'center',
+    },
+    tourInfo: {
+        flex: 1,
     },
     tourTitle: {
         fontSize: 18,
         fontWeight: 'bold',
-        textAlign: 'center',
-        marginTop: 4,
     },
     tourAwards: {
         fontSize: 14,
-        textAlign: 'center',
         marginTop: 4,
     },
     teamTitleCenter: {

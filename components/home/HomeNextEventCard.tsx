@@ -51,7 +51,6 @@ export const HomeNextEventCard: React.FC<HomeNextEventCardProps> = ({
     const start = parseDate(nextEvent.date);
     const end = parseDate(nextEvent.endDate);
     const type = translateType(nextEvent.type);
-    const meta = end ? `${type} · fino al ${end.day} ${end.month}` : type;
 
     return (
         <TouchableOpacity
@@ -71,7 +70,8 @@ export const HomeNextEventCard: React.FC<HomeNextEventCardProps> = ({
                 )}
                 <View style={styles.eventHeroInfo}>
                     <Text style={styles.eventHeroTitle}>{nextEvent.title}</Text>
-                    <Text style={styles.eventHeroType}>{meta}</Text>
+                    <Text style={styles.eventHeroType}>{type}</Text>
+                    {end && <Text style={styles.eventHeroType}>fino al {end.day} {end.month}</Text>}
                 </View>
             </View>
         </TouchableOpacity>
