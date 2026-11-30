@@ -8,6 +8,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test:dates": "node --test tests/utils/*.test.mjs",
+    "test:unit": "node --test tests/utils/*.test.mjs tests/unit/*.test.mjs",
     "test:rules": "firebase emulators:exec --only firestore --project demo-bubba \"node --test --test-concurrency=1 tests/rules/*.test.mjs\""
   },
   "dependencies": {

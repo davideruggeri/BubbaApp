@@ -27,11 +27,11 @@ import {
     checkIfLeagueArchived,
     archiveLeague,
     archiveAndResetLeague,
-    resetLeagueData,
-    type PastLeagueMember
+    resetLeagueData
 } from '../../services/firestore';
 import { showAlert, showConfirmation } from '../../utils/alert';
 import { LeagueType, StandingItem, MemberHistoryItem } from './leagueTypes';
+import { buildPastLeague } from './buildPastLeague';
 
 export function useLeagueData(initialLeagueType: LeagueType = 'winter') {
     const [leagueType, setLeagueType] = useState<LeagueType>(initialLeagueType);
@@ -317,31 +317,7 @@ export function useLeagueData(initialLeagueType: LeagueType = 'winter') {
             message,
             async () => {
                 try {
-                    const top3 = standings.slice(0, 3);
-                    const winnerId = top3.length > 0 ? top3[0].member.id : '';
-                    const leagueBonuses = bonuses.filter(b =>
-                        (!leagueDates.startDate || b.date >= leagueDates.startDate) &&
-                        (!leagueDates.endDate || b.date <= leagueDates.endDate)
-                    );
-
-                    const pastLeagueData: PastLeague = {
-                        id: `${leagueType}_${leagueDates.endDate.split('-')[0]}`,
-                        name: `${leagueType === 'winter' ? 'Winter' : 'Summer'} League ${leagueDates.endDate.split('-')[0]}`,
-                        startDate: leagueDates.startDate,
-                        endDate: leagueDates.endDate,
-                        type: leagueType,
-                        winnerId: winnerId,
-                        totalParticipants: standings.length,
-                        bonuses: leagueBonuses,
-                        standings: standings.map((s, index): PastLeagueMember => ({
-                            id: s.member.id,
-                            name: s.member.nickname || s.member.firstName,
-                            points: s.points,
-                            attendanceCount: s.attendanceCount,
-                            bonusPoints: s.bonusPoints,
-                            rank: index + 1
-                        }))
-                    };
+                    const pastLeagueData = buildPastLeague(leagueType, leagueDates, standings, bonuses);
 
                     await archiveLeague(pastLeagueData);
                     setIsLeagueArchived(true);
@@ -363,31 +339,7 @@ export function useLeagueData(initialLeagueType: LeagueType = 'winter') {
             "I risultati, la classifica e i bonus verranno archiviati nello storico. La scheda attiva verrà azzerata per iniziare la nuova stagione. Confermi?",
             async () => {
                 try {
-                    const top3 = standings.slice(0, 3);
-                    const winnerId = top3.length > 0 ? top3[0].member.id : '';
-                    const leagueBonuses = bonuses.filter(b =>
-                        (!leagueDates.startDate || b.date >= leagueDates.startDate) &&
-                        (!leagueDates.endDate || b.date <= leagueDates.endDate)
-                    );
-
-                    const pastLeagueData: PastLeague = {
-                        id: `${leagueType}_${leagueDates.endDate.split('-')[0]}`,
-                        name: `${leagueType === 'winter' ? 'Winter' : 'Summer'} League ${leagueDates.endDate.split('-')[0]}`,
-                        startDate: leagueDates.startDate,
-                        endDate: leagueDates.endDate,
-                        type: leagueType,
-                        winnerId: winnerId,
-                        totalParticipants: standings.length,
-                        bonuses: leagueBonuses,
-                        standings: standings.map((s, index): PastLeagueMember => ({
-                            id: s.member.id,
-                            name: s.member.nickname || s.member.firstName,
-                            points: s.points,
-                            attendanceCount: s.attendanceCount,
-                            bonusPoints: s.bonusPoints,
-                            rank: index + 1
-                        }))
-                    };
+                    const pastLeagueData = buildPastLeague(leagueType, leagueDates, standings, bonuses);
 
                     await archiveAndResetLeague(leagueType, pastLeagueData);
                     setIsLeagueArchived(false);

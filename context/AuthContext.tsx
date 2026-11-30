@@ -6,6 +6,7 @@ import {
     where
 } from "firebase/firestore";
 import { auth, db } from "../firebaseConfig";
+import { mapUserProfile } from "./userProfile";
 
 export type GlobalRole = "amministratore" | "staff" | "Bubba" | "pupazzo_di_neve" | null; // 'amministratore' (Observer) | 'staff' (Game Advisor) | 'Bubba' (User) | 'pupazzo_di_neve' (User + bonus Winter League) | null (Legacy Bubba)
 
@@ -81,25 +82,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             if (userSnap.exists()) {
                 const data = userSnap.data();
 
-                // Map role: prioritize ruolo_globale (legacy/manual DB edit) over role
-                let globalRole: GlobalRole = null;
-                if (data.ruolo_globale !== undefined) {
-                    globalRole = data.ruolo_globale as GlobalRole;
-                } else if (data.role !== undefined) {
-                    globalRole = data.role as GlobalRole;
-                }
-
-                const profile: UserProfile = {
-                    uid: firebaseUser.uid,
-                    email: firebaseUser.email ?? "",
-                    firstName: data.firstName || "",
-                    lastName: data.lastName || "",
-                    nickname: data.nickname || "",
-                    nome: data.nome || "",
-                    role: globalRole,
-                    theme: data.theme || 'light',
-                    memberId: data.memberId || undefined,
-                };
+                const profile: UserProfile = mapUserProfile(firebaseUser.uid, firebaseUser.email, data);
                 setUserProfile(profile);
                 console.log("RefreshProfile: Profilo aggiornato manually dal server.");
 
@@ -125,25 +108,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                         if (userSnap.exists()) {
                             const data = userSnap.data();
 
-                            // Map role: prioritize ruolo_globale (legacy/manual DB edit) over role
-                            let globalRole: GlobalRole = null;
-                            if (data.ruolo_globale !== undefined) {
-                                globalRole = data.ruolo_globale as GlobalRole;
-                            } else if (data.role !== undefined) {
-                                globalRole = data.role as GlobalRole;
-                            }
-
-                            const profile: UserProfile = {
-                                uid: fbUser.uid,
-                                email: fbUser.email ?? "",
-                                firstName: data.firstName || "",
-                                lastName: data.lastName || "",
-                                nickname: data.nickname || "",
-                                nome: data.nome || "",
-                                role: globalRole,
-                                theme: data.theme || 'light',
-                                memberId: data.memberId || undefined,
-                            };
+                            const profile: UserProfile = mapUserProfile(fbUser.uid, fbUser.email, data);
                             setUserProfile(profile);
                             applyRoleFlags(profile.role);
                             setLoading(false);
