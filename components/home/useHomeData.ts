@@ -215,7 +215,7 @@ export function useHomeData(stagioneCorrente: string, userProfile: any) {
                 end.setHours(0, 0, 0, 0);
 
                 if (now >= start && now <= end) {
-                    setActiveLeagueTitle('❄️ Winter League ❄️');
+                    setActiveLeagueTitle('❄️ Winter League');
 
                     unsubscribeAttendance = subscribeToLeagueAttendance(
                         dates.startDate,
