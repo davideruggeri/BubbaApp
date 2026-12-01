@@ -462,7 +462,7 @@ export default function ParticipantsModal({
                                     value={newGuestName}
                                     onChangeText={setNewGuestName}
                                 />
-                                <View style={{ flexDirection: 'row', gap: 5 }}>
+                                <View style={{ flexDirection: 'row', gap: 5, flexShrink: 0 }}>
                                     <TouchableOpacity
                                         style={[styles.genderButton, guestGender === 'M' && { backgroundColor: '#e3f2fd', borderColor: '#003399' }]}
                                         onPress={() => setGuestGender('M')}
@@ -530,8 +530,8 @@ const styles = StyleSheet.create({
     memberItem: { padding: 15, borderBottomWidth: 1, borderBottomColor: '#eee' },
     divider: { height: 1, backgroundColor: '#ddd', marginVertical: 15 },
     subTitle: { fontSize: 16, fontWeight: '600', marginBottom: 10 },
-    guestRow: { flexDirection: 'row', gap: 10 },
-    guestInput: { flex: 1, backgroundColor: '#f0f0f0', padding: 10, borderRadius: 8 },
+    guestRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    guestInput: { flex: 1, minWidth: 0, backgroundColor: '#f0f0f0', padding: 10, borderRadius: 8 },
     guestButton: { backgroundColor: '#003399', padding: 10, borderRadius: 8, justifyContent: 'center' },
     guestButtonText: { color: '#fff', fontWeight: 'bold' },
     genderButton: { padding: 10, borderRadius: 8, borderWidth: 1, borderColor: '#ccc', justifyContent: 'center', alignItems: 'center', minWidth: 40 },
