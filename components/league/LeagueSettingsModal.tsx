@@ -16,6 +16,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { showAlert, showConfirmation } from '../../utils/alert';
 import { saveLeagueRules, saveBonusDefinitions } from '../../services/firestore';
 import { collectRules, collectBonusDefinitions } from './leagueSettingsDrafts';
+import { moveBonusDefinition } from './bonusOrder';
 
 interface LeagueSettingsModalProps {
     visible: boolean;
@@ -334,6 +335,18 @@ export const LeagueSettingsModal: React.FC<LeagueSettingsModalProps> = ({
                                                 <Text style={[styles.optionPoints, def.points > 0 ? { color: theme.colors.success } : { color: theme.colors.danger }]}>
                                                     {def.points > 0 ? '+' : ''}{def.points}
                                                 </Text>
+                                                <TouchableOpacity
+                                                    onPress={() => setLocalBonusDefinitions(moveBonusDefinition(localBonusDefinitions, def.id, -1))}
+                                                    style={{ marginLeft: 8, padding: 4 }}
+                                                >
+                                                    <Text style={{ fontSize: 14, color: theme.colors.primary }}>▲</Text>
+                                                </TouchableOpacity>
+                                                <TouchableOpacity
+                                                    onPress={() => setLocalBonusDefinitions(moveBonusDefinition(localBonusDefinitions, def.id, 1))}
+                                                    style={{ padding: 4 }}
+                                                >
+                                                    <Text style={{ fontSize: 14, color: theme.colors.primary }}>▼</Text>
+                                                </TouchableOpacity>
                                                 <TouchableOpacity
                                                     onPress={() => {
                                                         setEditingBonusId(def.id);

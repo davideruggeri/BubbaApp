@@ -13,6 +13,8 @@ import { Member, BonusDefinition } from '../../services/firestore';
 import { BonusTypeTab } from './leagueTypes';
 import { leagueStyles as styles } from './leagueStyles';
 import { useTheme } from '../../context/ThemeContext';
+import { BonusSortToggle } from './BonusSortToggle';
+import { BonusSortMode, sortBonusDefinitions } from './bonusOrder';
 import { showAlert } from '../../utils/alert';
 
 interface LeagueBonusModalProps {
@@ -47,6 +49,7 @@ export const LeagueBonusModal: React.FC<LeagueBonusModalProps> = ({
     const [selectedMemberId, setSelectedMemberId] = useState(initialMemberId);
     const [customReason, setCustomReason] = useState('');
     const [customPoints, setCustomPoints] = useState('');
+    const [sortMode, setSortMode] = useState<BonusSortMode>('manual');
 
     useEffect(() => {
         if (visible) {
@@ -218,7 +221,8 @@ export const LeagueBonusModal: React.FC<LeagueBonusModalProps> = ({
                             </View>
                         ) : (
                             <View style={[styles.bonusOptionsList, { maxHeight: undefined }]}>
-                                {bonusDefinitions.filter(d => d.type === bonusTypeTab).map((def) => (
+                                <BonusSortToggle value={sortMode} onChange={setSortMode} />
+                                {sortBonusDefinitions(bonusDefinitions.filter(d => d.type === bonusTypeTab), sortMode).map((def) => (
                                     <TouchableOpacity
                                         key={def.id}
                                         style={[styles.bonusOption, { backgroundColor: theme.colors.inputBackground }]}

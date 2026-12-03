@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { BonusDefinition } from '../../services/firestore';
 import { leagueStyles as styles } from './leagueStyles';
 import { useTheme } from '../../context/ThemeContext';
+import { BonusSortToggle } from './BonusSortToggle';
+import { BonusSortMode, sortBonusDefinitions } from './bonusOrder';
 
 interface LeagueBonusListTabProps {
     bonusDefinitions: BonusDefinition[];
@@ -16,6 +18,7 @@ export const LeagueBonusListTab: React.FC<LeagueBonusListTabProps> = ({
     onOpenAddExtraBonus
 }) => {
     const { theme } = useTheme();
+    const [sortMode, setSortMode] = useState<BonusSortMode>('manual');
 
     return (
         <ScrollView style={styles.rulesContainer} contentContainerStyle={{ paddingBottom: 40 }}>
@@ -36,8 +39,9 @@ export const LeagueBonusListTab: React.FC<LeagueBonusListTabProps> = ({
                     <Text style={[styles.actionButtonText, { fontSize: 16, marginLeft: 5 }]}>➕ Aggiungi Bonus Extra</Text>
                 </TouchableOpacity>
             )}
+            <BonusSortToggle value={sortMode} onChange={setSortMode} />
             <Text style={[styles.sectionTitle, { color: theme.colors.primary }]}>Bonus</Text>
-            {bonusDefinitions.filter(b => b.type === 'bonus').map((bonus, index) => (
+            {sortBonusDefinitions(bonusDefinitions.filter(b => b.type === 'bonus'), sortMode).map((bonus, index) => (
                 <View key={index} style={[styles.ruleCard, { backgroundColor: theme.colors.card }]}>
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                         <Text style={[styles.ruleTitle, { color: theme.colors.text }]}>{bonus.label}</Text>
@@ -46,7 +50,7 @@ export const LeagueBonusListTab: React.FC<LeagueBonusListTabProps> = ({
                 </View>
             ))}
             <Text style={[styles.sectionTitle, { color: theme.colors.primary }]}>Malus</Text>
-            {bonusDefinitions.filter(b => b.type === 'malus').map((malus, index) => (
+            {sortBonusDefinitions(bonusDefinitions.filter(b => b.type === 'malus'), sortMode).map((malus, index) => (
                 <View key={index} style={[styles.ruleCard, { backgroundColor: theme.colors.card }]}>
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                         <Text style={[styles.ruleTitle, { color: theme.colors.text }]}>{malus.label}</Text>
