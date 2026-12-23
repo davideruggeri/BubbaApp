@@ -1,14 +1,14 @@
 import * as React from 'react';
 import { View, Image, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useIsFocused } from '@react-navigation/native';
 import ScreenTitle from '../components/ScreenTitle';
 import BubbaWrappedModal from '../components/BubbaWrappedModal';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { useEasterEggs } from '../context/EasterEggContext';
 import { useSeason } from '../context/SeasonContext';
-import FallingSnow from '../components/FallingSnow';
+import SnowScene from '../components/snow/SnowScene';
 import { isChristmasPeriod } from '../utils/date';
 import { isWrappedWithinActivePeriod } from '../services/firestore';
 import {
@@ -29,6 +29,7 @@ export default function HomeScreen() {
     const isChristmas = isChristmasPeriod() && isChristmasEnabled;
 
     const navigation = useNavigation<any>();
+    const isFocused = useIsFocused();
     const { userProfile } = useAuth();
 
     const {
@@ -50,12 +51,6 @@ export default function HomeScreen() {
 
     return (
         <SafeAreaView style={[styles.container, { backgroundColor: theme.colors.background }]}>
-            {isChristmas && (
-                <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 0 }} pointerEvents="none">
-                    <FallingSnow />
-                </View>
-            )}
-
             <ScrollView contentContainerStyle={styles.contentContainer}>
                 <TouchableOpacity
                     style={styles.logoContainer}
@@ -146,6 +141,8 @@ export default function HomeScreen() {
                     }
                 />
             </ScrollView>
+
+            {isChristmas && <SnowScene dark={isDark} active={isFocused} />}
 
             {/* Bubba Wrapped Fullscreen Modal */}
             <BubbaWrappedModal

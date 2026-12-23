@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { HallOfFameEntry } from '../../services/firestore';
 import { homeStyles as styles } from './homeStyles';
+import { snowSurface } from '../snow/snowSurface';
 import { medalFor } from './medals';
 
 interface HomeRecentTournamentsCardProps {
@@ -19,6 +20,7 @@ export const HomeRecentTournamentsCard: React.FC<HomeRecentTournamentsCardProps>
 }) => {
     return (
         <TouchableOpacity
+            {...snowSurface('card')}
             style={[styles.tourCard, { backgroundColor: theme.colors.card, borderColor: theme.colors.border }]}
             onPress={onPress}
             activeOpacity={0.7}

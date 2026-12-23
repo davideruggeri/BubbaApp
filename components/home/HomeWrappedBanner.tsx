@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { homeStyles as styles } from './homeStyles';
+import { snowSurface } from '../snow/snowSurface';
 
 interface HomeWrappedBannerProps {
     season: string;
@@ -10,6 +11,7 @@ interface HomeWrappedBannerProps {
 export const HomeWrappedBanner: React.FC<HomeWrappedBannerProps> = ({ season, onPress }) => {
     return (
         <TouchableOpacity
+            {...snowSurface('card')}
             style={[styles.wrappedBanner, { borderColor: '#FF007F' }]}
             onPress={onPress}
             activeOpacity={0.88}

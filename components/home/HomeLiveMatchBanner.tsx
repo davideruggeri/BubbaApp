@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, Animated } from 'react-native';
 import { MatchAnalysis } from '../../services/firestore';
 import { homeStyles as styles } from './homeStyles';
+import { snowSurface } from '../snow/snowSurface';
 
 interface HomeLiveMatchBannerProps {
     liveMatch: MatchAnalysis;
@@ -18,6 +19,7 @@ export const HomeLiveMatchBanner: React.FC<HomeLiveMatchBannerProps> = ({
 }) => {
     return (
         <TouchableOpacity
+            {...snowSurface('card')}
             style={[styles.liveBanner, { backgroundColor: theme.colors.card, borderColor: theme.colors.danger }]}
             onPress={onPress}
             activeOpacity={0.9}

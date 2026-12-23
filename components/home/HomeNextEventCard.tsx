@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Event } from '../../services/firestore';
 import { homeStyles as styles } from './homeStyles';
+import { snowSurface } from '../snow/snowSurface';
 
 interface HomeNextEventCardProps {
     nextEvent: Event;
@@ -64,6 +65,7 @@ export const HomeNextEventCard: React.FC<HomeNextEventCardProps> = ({
 
     return (
         <TouchableOpacity
+            {...snowSurface('card', true)}
             style={[styles.eventHero, { backgroundColor: theme.colors.brand }]}
             onPress={onPress}
             activeOpacity={0.85}

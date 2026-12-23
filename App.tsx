@@ -4,7 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useFonts } from 'expo-font';
-import { Image, View, BackHandler, ActivityIndicator } from 'react-native'; // Import Image and ActivityIndicator
+import { Image, View, BackHandler, ActivityIndicator, Platform } from 'react-native'; // Import Image and ActivityIndicator
 import { Ionicons } from '@expo/vector-icons'; // Import Ionicons
 import { useNavigation } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
@@ -39,6 +39,10 @@ import RoleNoticeModal from './components/RoleNoticeModal';
 import FallingSnow from './components/FallingSnow';
 import GlobalAlertModal from './components/GlobalAlertModal';
 import { isChristmasPeriod } from './utils/date';
+import SnowDemo from './components/snow/SnowDemo';
+
+// Prova della neve senza accesso: solo in sviluppo, http://localhost:8081/?neve
+const isSnowDemo = __DEV__ && Platform.OS === 'web' && window.location.search.includes('neve');
 
 // Define the param list for the tabs
 export type RootTabParamList = {
@@ -272,6 +276,10 @@ export default function App() {
 
   if (!loaded) {
     return null;
+  }
+
+  if (isSnowDemo) {
+    return <SafeAreaProvider><SnowDemo /></SafeAreaProvider>;
   }
 
   return (

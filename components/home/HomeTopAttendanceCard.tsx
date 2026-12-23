@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Member, RankedItem } from '../../services/firestore';
 import { homeStyles as styles } from './homeStyles';
+import { snowSurface } from '../snow/snowSurface';
 import { medalFor } from './medals';
 
 interface HomeTopAttendanceCardProps {
@@ -31,6 +32,7 @@ export const HomeTopAttendanceCard: React.FC<HomeTopAttendanceCardProps> = ({
 
     return (
         <TouchableOpacity
+            {...snowSurface('card')}
             style={[styles.teamCard, { backgroundColor: theme.colors.card, borderColor: theme.colors.border }]}
             onPress={onPress}
             activeOpacity={0.7}
@@ -55,6 +57,7 @@ export const HomeTopAttendanceCard: React.FC<HomeTopAttendanceCardProps> = ({
                                 {item.attendanceCount} presenze
                             </Text>
                             <View
+                                {...snowSurface('step')}
                                 style={[
                                     styles.podiumBase,
                                     {
